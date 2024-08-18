@@ -1,9 +1,9 @@
-package org.flexswing.enums;
+package org.flexswing.enums.container;
 
 /**
  * Enum que define la justificación del contenido dentro de un contenedor Flexbox.
  */
-public enum FlexboxJustifyContent {
+public enum JustifyContentEnum {
     /**
      * Justifica el contenido al inicio del contenedor.
      */

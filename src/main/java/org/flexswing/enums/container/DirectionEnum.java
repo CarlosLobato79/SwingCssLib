@@ -1,9 +1,9 @@
-package org.flexswing.enums;
+package org.flexswing.enums.container;
 
 /**
  * Enum que define la dirección del layout Flexbox.
  */
-public enum FlexboxDirection {
+public enum DirectionEnum {
     /**
      * Dirección horizontal (de izquierda a derecha).
      */
