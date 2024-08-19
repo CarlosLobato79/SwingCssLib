@@ -14,14 +14,15 @@ public class FlexJustifyContentImplement implements FlexboxLayoutStrategy<Justif
             case CENTER:
                 break;
             case SPACE_AROUND:
-                 return this.spaceBetween(container, components);
-
+                return this.spaceAround(container, components);
+            case SPACE_BETWEEN:
+                break;
         }
 
         return null;
     }
 
-    public Component[] spaceBetween(Component container, Component[] components) {
+    public Component[] spaceAround(Component container, Component[] components) {
         int containerWidth = container.getWidth();
         int totalComponentWidth = 0;
         int componentCount = components.length;
@@ -54,7 +55,7 @@ public class FlexJustifyContentImplement implements FlexboxLayoutStrategy<Justif
 
         float position = spaceAround;
         for (Component component : components) {
-            int width = component.getWidth(); //overflow ? componentWidth : component.getWidth();
+            int width = overflow ? componentWidth : component.getWidth();
 
             // Establecer el tamaño y la posición del componente
             component.setBounds((int) position, component.getY() , width, component.getHeight());
