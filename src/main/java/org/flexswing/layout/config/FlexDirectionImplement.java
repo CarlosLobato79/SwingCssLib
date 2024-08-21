@@ -2,6 +2,7 @@ package org.flexswing.layout.config;
 
 import org.flexswing.enums.container.DirectionEnum;
 import org.flexswing.layout.FlexboxLayoutStrategy;
+import sun.reflect.generics.reflectiveObjects.NotImplementedException;
 
 import java.awt.*;
 
@@ -9,22 +10,46 @@ public class FlexDirectionImplement implements FlexboxLayoutStrategy<DirectionEn
 
 
     @Override
-    public Component[] apply(Component container, DirectionEnum estrategia, Component[] components) {
-
-        switch (estrategia){
+    public Component[] apply(Component container, DirectionEnum strategy, Component[] components) {
+        Component[] newComponents = null;
+        switch (strategy) {
             case ROW:
-                System.out.println("Esta es la estrategia ROW");
+                newComponents = this.row(container,components);
                 break;
             case COLUMN:
-                System.out.printf("Esta es la estrategia COLUMN");
-                    break;
+                newComponents = this.column(container,components);
+                break;
             case ROW_REVERSE:
-                System.out.println("Esta es la estrategia ROW_REVERSE");
+                newComponents = this.rowReverse(container, components);
                 break;
             case COLUMN_REVERSE:
-                System.out.println("Esta es la estrategia COLUMN_REVERSE");
+                newComponents = this.columnReverse(container, components);
                 break;
         }
-        return null;
+        return newComponents;
+    }
+
+    public Component[] row(Component container, Component[] components) {
+        throw new NotImplementedException();
+    }
+
+    public Component[] column(Component container, Component[] components) {
+        throw new NotImplementedException();
+    }
+
+    public Component[] rowReverse(Component container, Component[] components) {
+        Component[] componentsCopy = new Component[components.length];
+        int counter = 0;
+        for (int i = components.length - 1; i >= 0; i--) {
+            Component component = components[i];
+            componentsCopy[counter] = component;
+            counter++;
+        }
+        return componentsCopy;
+    }
+
+
+    public Component[] columnReverse(Component container, Component[] components) {
+        return new Component[0];
     }
 }
