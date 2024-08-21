@@ -9,8 +9,8 @@ public class FlexJustifyContentImplement implements FlexboxLayoutStrategy<Justif
 
 
     @Override
-    public Component[] apply(Component container, JustifyContentEnum estrategia, Component[] components) {
-        switch (estrategia){
+    public Component[] apply(Component container, JustifyContentEnum strategy, Component[] components) {
+        switch (strategy){
             case CENTER:
                 break;
             case SPACE_AROUND:
@@ -23,48 +23,46 @@ public class FlexJustifyContentImplement implements FlexboxLayoutStrategy<Justif
     }
 
     public Component[] spaceAround(Component container, Component[] components) {
-        int containerWidth = container.getWidth();
-        int totalComponentWidth = 0;
-        int componentCount = components.length;
-        boolean overflow = false;
-        int componentWidth = 0;
-        float spaceAround;
+        Component[] updateComponents = new Component[components.length];
+        int summatoryOfWidthOfComponents = 0;
+        int spaceAroundCalc = 0;
+        float amountOfItemForCalc = 0;
+        int positionOfItemX;
+        // Overflow Variables
+        boolean thereIsOverflow = false;
+        int overflowItemSize = 0;
 
-        // Calcular el ancho total de los componentes
-        for (Component component : components) {
-            totalComponentWidth += component.getWidth();
+//      full width summation of each child
+        for(int i=0; i < components.length ; i++){
+            summatoryOfWidthOfComponents += components[i].getWidth();
+            amountOfItemForCalc++;
+            if(summatoryOfWidthOfComponents >= container.getWidth()){
+                thereIsOverflow = true;
+                break;
+            }
         }
 
-        // Verificar si hay overflow
-        if (totalComponentWidth > containerWidth) {
-            overflow = true;
-            System.out.println("Hay overflow");
+        //      Overflow behavior
+        if(thereIsOverflow){
+            overflowItemSize = (int) Math.ceil(container.getWidth() / components.length);
+        }
+      
+        if(!thereIsOverflow){
+            spaceAroundCalc = (int) Math.ceil((container.getWidth() - summatoryOfWidthOfComponents) / (amountOfItemForCalc + 1));
         }
 
-        if (!overflow) {
-            // Espacio entre componentes en caso de no overflow
-            spaceAround = (containerWidth - totalComponentWidth) / (float) (componentCount + 1);
-            System.out.println("Calculando space around sin overflow");
-        } else {
-            // Recalcular tamaño de los componentes en caso de overflow
-            componentWidth = containerWidth / componentCount;
-            spaceAround = 0;
-            System.out.println("Calculando space around overflow");
-            System.out.println("Recalculando el tamaño del texto: " + componentWidth);
+        positionOfItemX = spaceAroundCalc;
+
+        for(int i=0; i < components.length; i++){
+            Component component = components[i];
+            int componentWidth = (!thereIsOverflow) ? component.getWidth() : overflowItemSize;
+            if( i > 0 ){
+                positionOfItemX += componentWidth + spaceAroundCalc;
+            }
+            component.setBounds(positionOfItemX,component.getY(),componentWidth,component.getHeight());
+            updateComponents[i] = component;
         }
-
-        float position = spaceAround;
-        for (Component component : components) {
-            int width = overflow ? componentWidth : component.getWidth();
-
-            // Establecer el tamaño y la posición del componente
-            component.setBounds((int) position, component.getY() , width, component.getHeight());
-
-            // Actualizar la posición para el siguiente componente
-            position += width + spaceAround;
-        }
-
-        return components;
+        return updateComponents;
     }
 
 }
