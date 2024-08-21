@@ -4,65 +4,78 @@ package org.flexswing.components;
 import org.flexswing.layout.config.FlexDirectionImplement;
 import org.flexswing.layout.config.FlexJustifyContentImplement;
 
+import javax.swing.*;
 import java.awt.*;
+import java.util.HashMap;
 
 /**
  * Clase base abstracta para componentes en FlexSwing que se comportan según el modelo Flexbox.
- *
  * Esta clase define propiedades y métodos comunes que deben ser implementados por
  * todos los componentes que siguen el modelo Flexbox. Puede ser extendida por contenedores
  * (`FlexContainer`) y elementos individuales (`FlexItem`), proporcionando una base para
  * implementar la lógica específica del modelo Flexbox.
- *
  * @see FlexContainer
  */
-public abstract class FlexComponent{
+public abstract class FlexComponent   {
 
-    private Container container;
-    private Component[] componentsRoot;
+    private JComponent container;
     private FlexConfig flexConfig;
-    private int parentWidth;
-    private int parentHeight;
-
+    private Boolean initialConfig = false;//Analiza los posibles candidatos para el recalculo
+    private Boolean settingsActive = false;
+    private final HashMap<Component, ComponentsData> componentsDataHashMap = new HashMap<>();
     /**
      * Constructor que inicializa el componente con la configuración Flexbox.
      *
      * @param container El componente de Swing asociado.
      * @param flexConfig La configuración Flexbox para el componente.
      */
-    public FlexComponent(Container container, FlexConfig flexConfig,Component[] componentsRoot) {
+    public FlexComponent(JComponent container, FlexConfig flexConfig) {
         container.setLayout(null);
         this.container = container;
         this.flexConfig = flexConfig;
-        this.componentsRoot = componentsRoot;
+        for (Component component : container.getComponents()) {
+            component.setBounds(component.getX(), 0, component.getWidth(), component.getHeight());
+            ComponentsData componentsData = new ComponentsData();
+            componentsData.positionX = component.getX();
+            componentsData.positionY = component.getY();
+            componentsData.sizeWidth = component.getWidth();
+            componentsData.sizeHeight = component.getHeight();
+            componentsDataHashMap.put(component, componentsData);
+        }
     }
 
-    public void applyFlexboxSettings() {
+    public void restoreDefaultSettings(){
+        for (Component component : container.getComponents()) {
+            ComponentsData componentsData = componentsDataHashMap.get(component);
+            component.setBounds(componentsData.positionX,componentsData.positionY ,componentsData.sizeWidth, componentsData.sizeHeight);
+        }
+        this.updateComponents();
+    }
 
+    public Boolean getSettingsActive() {
+        return this.settingsActive;
+    }
+
+    public synchronized void  applyFlexboxSettings()  {
+        this.settingsActive = true;
+        this.container.setVisible(false);
         if(this.getFlexConfig().getAlignContent() != null){
-            System.out.println("Align content: " + this.getFlexConfig().getAlignContent());
+
         }
 
-        if(this.getFlexConfig().getDirection() != null){
-            new FlexDirectionImplement().apply(this.getContainer(),this.getFlexConfig().getDirection(),this.getComponentsRoot());
+        if(this.getFlexConfig().getDirection() != null && !this.initialConfig){
+
+            Component[] componentsResult =  new FlexDirectionImplement().apply(this.getContainer(),this.getFlexConfig().getDirection(),this.getComponentsRoot());
+            this.removeAllComponents();
+            this.addNewComponent(componentsResult);
         }
 
         if(this.getFlexConfig().getJustifyContent() != null){
             Component[] componentsResult = new FlexJustifyContentImplement().apply(this.getContainer(),this.getFlexConfig().getJustifyContent(),this.getComponentsRoot());
-
-            System.out.println("Pues este es el resultado: " + componentsResult.length);
             this.removeAllComponents();
-            this.updateComponents();
-            System.out.println("Componente guardados");
-            for(int i=0; i<componentsResult.length; i++){
-                this.addNewComponent(componentsResult[i]);
-            }
-            this.updateComponents();
+            this.addNewComponent(componentsResult);
         }
 
-        if(this.getFlexConfig().getJustifyContent() != null){
-
-        }
 
         if(this.getFlexConfig().getAlignItems() != null){
 
@@ -76,13 +89,19 @@ public abstract class FlexComponent{
 
         }
 
+        initialConfig = true;
+        this.updateComponents();
+        this.container.setVisible(true);
+
     }
+
+
     /**
      * Obtiene el componente de Swing asociado a esta instancia.
      *
      * @return El componente de Swing.
      */
-    public Component getContainer() {
+    public JComponent getContainer() {
         return container;
     }
 
@@ -91,7 +110,7 @@ public abstract class FlexComponent{
      *
      * @param container El nuevo componente de Swing.
      */
-    public void setContainer(Container container) {
+    public void setContainer(JComponent container) {
         this.container = container;
     }
 
@@ -113,38 +132,36 @@ public abstract class FlexComponent{
         this.flexConfig = flexConfig;
     }
 
-    /**
-     * Obtiene el ancho del componente padre.
-     *
-     * @return El ancho del componente padre.
-     */
-    public int getParentWidth() {
-        return this.parentWidth;
-    }
-
-    /**
-     * Obtiene la altura del componente padre.
-     *
-     * @return La altura del componente padre.
-     */
-    public int getParentHeight() {
-        return this.parentHeight;
-    }
-
     public void updateComponents(){
         this.container.revalidate();
         this.container.repaint();
     }
     public void removeAllComponents() {
-        this.container.removeAll();
+        for(Component component : this.container.getComponents()){
+            this.container.remove(component);
+        }
+
     }
 
-    public void addNewComponent(Component component) {
-        this.container.add(component);
+    public void addNewComponent(Component[] newComponent) {
+        for (Component component : newComponent) {
+            this.container.add(component);
+        }
     }
 
     public Component[] getComponentsRoot() {
-        return componentsRoot;
+        return this.container.getComponents();
+//        return componentsRoot;
     }
 
+
+    private static class ComponentsData {
+        public int sizeWidth = 0;
+        public int sizeHeight = 0;
+        public int positionX = 0;
+        public int positionY = 0;
+    }
+
+
 }
+
