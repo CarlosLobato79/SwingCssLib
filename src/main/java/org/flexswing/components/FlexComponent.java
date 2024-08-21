@@ -81,11 +81,11 @@ public abstract class FlexComponent   {
 
         }
 
-        if(this.getFlexConfig().getFlexBoxFlow() != null){
+        if(this.getFlexConfig().getFlow() != null){
 
         }
 
-        if(this.getFlexConfig().getFlexboxWrap() != null){
+        if(this.getFlexConfig().getWrap() != null){
 
         }
 
