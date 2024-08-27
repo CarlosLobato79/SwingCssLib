@@ -1,40 +1,79 @@
 package org.flexswing.components;
 
-
-import org.flexswing.layout.config.FlexDirectionImplement;
-import org.flexswing.layout.config.FlexJustifyContentImplement;
+import org.flexswing.flexbox.FlexContainer;
+import org.flexswing.layout.strategy.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.util.HashMap;
 
 /**
  * Clase base abstracta para componentes en FlexSwing que se comportan según el modelo Flexbox.
  * Esta clase define propiedades y métodos comunes que deben ser implementados por
  * todos los componentes que siguen el modelo Flexbox. Puede ser extendida por contenedores
- * (`FlexContainer`) y elementos individuales (`FlexItem`), proporcionando una base para
+ * (`FlexContainer`), proporcionando una base para
  * implementar la lógica específica del modelo Flexbox.
+ *
  * @see FlexContainer
  */
-public abstract class FlexComponent   {
-
+public class FlexComponent{
+    private JFrame parentFrame;
     private JComponent container;
     private FlexConfig flexConfig;
-    private Boolean initialConfig = false;//Analiza los posibles candidatos para el recalculo
+    private Boolean initialConfig = false; // Analiza los posibles candidatos para el recalculo
     private Boolean settingsActive = false;
     private final HashMap<Component, ComponentsData> componentsDataHashMap = new HashMap<>();
+
     /**
      * Constructor que inicializa el componente con la configuración Flexbox.
      *
      * @param container El componente de Swing asociado.
      * @param flexConfig La configuración Flexbox para el componente.
      */
-    public FlexComponent(JComponent container, FlexConfig flexConfig) {
-        container.setLayout(null);
+    public FlexComponent(JComponent container, FlexConfig flexConfig,JFrame parentJFrame) {
+
         this.container = container;
         this.flexConfig = flexConfig;
-        for (Component component : container.getComponents()) {
+        this.parentFrame = parentJFrame;
+
+        container.setLayout(null);
+
+        for (Component component : this.container.getComponents()) {
             component.setBounds(component.getX(), 0, component.getWidth(), component.getHeight());
+            ComponentsData componentsData = new ComponentsData();
+            componentsData.positionX = component.getX();
+            componentsData.positionY = component.getY();
+            componentsData.sizeWidth = component.getWidth();
+            componentsData.sizeHeight = component.getHeight();
+            componentsDataHashMap.put(component, componentsData);
+        }
+
+        this.eventReload(this.parentFrame);
+
+    }
+
+    private JFrame getParentFrame() {
+        return parentFrame;
+    }
+
+    private void setParentFrame(JFrame parentFrame) {
+        this.parentFrame = parentFrame;
+    }
+
+    /**
+     * Sobrescribe la configuración predeterminada de los componentes.
+     *
+     * @param components Un arreglo de componentes.
+     * @param componentsDataHashMap Un mapa que almacena los datos de los componentes.
+     */
+    private void overrideDefaultSettings(Component[] components, HashMap<Component, ComponentsData> componentsDataHashMap) {
+        if (!componentsDataHashMap.isEmpty()) {
+            componentsDataHashMap.clear();
+        }
+
+        for (Component component : components) {
             ComponentsData componentsData = new ComponentsData();
             componentsData.positionX = component.getX();
             componentsData.positionY = component.getY();
@@ -44,64 +83,82 @@ public abstract class FlexComponent   {
         }
     }
 
-    public void restoreDefaultSettings(){
+    /**
+     * Restaura la configuración predeterminada de los componentes.
+     */
+    private void restoreDefaultSettings() {
         for (Component component : container.getComponents()) {
             ComponentsData componentsData = componentsDataHashMap.get(component);
-            component.setBounds(componentsData.positionX,componentsData.positionY ,componentsData.sizeWidth, componentsData.sizeHeight);
+            component.setBounds(componentsData.positionX, componentsData.positionY, componentsData.sizeWidth, componentsData.sizeHeight);
         }
-        this.updateComponents();
+//        this.updateComponents();
     }
 
-    public Boolean getSettingsActive() {
+    /**
+     * Obtiene si la configuración está activa.
+     *
+     * @return Verdadero si la configuración está activa, falso en caso contrario.
+     */
+    private Boolean getSettingsActive() {
         return this.settingsActive;
     }
 
-    public synchronized void  applyFlexboxSettings()  {
+    /**
+     * Aplica la configuración Flexbox al componente.
+     *
+     * @throws Exception Si ocurre un error durante la aplicación de la configuración.
+     */
+    public void applyFlexboxSettings()  {
+
         this.settingsActive = true;
         this.container.setVisible(false);
-        if(this.getFlexConfig().getAlignContent() != null){
 
-        }
-
-        if(this.getFlexConfig().getDirection() != null && !this.initialConfig){
-
-            Component[] componentsResult =  new FlexDirectionImplement().apply(this.getContainer(),this.getFlexConfig().getDirection(),this.getComponentsRoot());
+        // Aplicar dirección de flexión
+        if (this.getFlexConfig().getFlexDirection() != null) {
+            Component[] componentsResult = new FlexDirectionImpl().apply(this.getContainer(), this.getFlexConfig().getFlexDirection(), this.getComponentsRoot(), this.getFlexConfig(), this.initialConfig);
             this.removeAllComponents();
-            this.addNewComponent(componentsResult);
+            this.addNewComponents(componentsResult, true);
         }
 
-        if(this.getFlexConfig().getJustifyContent() != null){
-            Component[] componentsResult = new FlexJustifyContentImplement().apply(this.getContainer(),this.getFlexConfig().getJustifyContent(),this.getComponentsRoot());
+        // Aplicar alineación de ítems
+        if (this.getFlexConfig().getAlignItems() != null) {
+            Component[] componentsResult = new AlignItemsImpl().apply(this.getContainer(), this.getFlexConfig().getAlignItems(), this.getComponentsRoot(), this.getFlexConfig(), this.initialConfig);
             this.removeAllComponents();
-            this.addNewComponent(componentsResult);
+            this.addNewComponents(componentsResult, true);
         }
 
 
-        if(this.getFlexConfig().getAlignItems() != null){
-
+        // Aplicar alineación del contenido
+        if (this.getFlexConfig().getAlignContent() != null) {
+            Component[] componentsResult = new AlignContentImpl().apply(this.getContainer(), this.getFlexConfig().getAlignContent(), this.getComponentsRoot(), this.getFlexConfig(), this.initialConfig);
+            this.removeAllComponents();
+            this.addNewComponents(componentsResult, false);
         }
 
-        if(this.getFlexConfig().getFlow() != null){
-
+        // Aplicar justificación del contenido
+        if (this.getFlexConfig().getJustifyContent() != null) {
+            Component[] componentsResult = new JustifyContentImpl().apply(this.getContainer(), this.getFlexConfig().getJustifyContent(), this.getComponentsRoot(), this.getFlexConfig(), this.initialConfig);
+            this.removeAllComponents();
+            this.addNewComponents(componentsResult, false);
         }
 
-        if(this.getFlexConfig().getWrap() != null){
-
+        // Aplicar envoltura (wrap)
+        if (this.getFlexConfig().getWrap() != null) {
+            Component[] componentsResult = new FlexWrapImpl().apply(this.getContainer(), this.getFlexConfig().getWrap(), this.getComponentsRoot(), this.getFlexConfig(), this.initialConfig);
+            this.removeAllComponents();
+            this.addNewComponents(componentsResult, false);
         }
-
+        this.container.setVisible(true);
         initialConfig = true;
         this.updateComponents();
-        this.container.setVisible(true);
-
     }
-
 
     /**
      * Obtiene el componente de Swing asociado a esta instancia.
      *
      * @return El componente de Swing.
      */
-    public JComponent getContainer() {
+    private JComponent getContainer() {
         return container;
     }
 
@@ -110,7 +167,7 @@ public abstract class FlexComponent   {
      *
      * @param container El nuevo componente de Swing.
      */
-    public void setContainer(JComponent container) {
+    private void setContainer(JComponent container) {
         this.container = container;
     }
 
@@ -119,8 +176,8 @@ public abstract class FlexComponent   {
      *
      * @return La configuración Flexbox.
      */
-    public FlexConfig getFlexConfig() {
-        return flexConfig;
+    private FlexConfig getFlexConfig() {
+        return this.flexConfig;
     }
 
     /**
@@ -128,40 +185,91 @@ public abstract class FlexComponent   {
      *
      * @param flexConfig La nueva configuración Flexbox.
      */
-    public void setFlexConfig(FlexConfig flexConfig) {
+    private void setFlexConfig(FlexConfig flexConfig) {
         this.flexConfig = flexConfig;
     }
 
-    public void updateComponents(){
+    /**
+     * Actualiza los componentes del contenedor, volviendo a validar y repintando.
+     */
+    private void updateComponents() {
         this.container.revalidate();
         this.container.repaint();
     }
-    public void removeAllComponents() {
-        for(Component component : this.container.getComponents()){
+
+    /**
+     * Elimina todos los componentes del contenedor.
+     */
+    private void removeAllComponents() {
+        for (Component component : this.container.getComponents()) {
             this.container.remove(component);
         }
 
     }
 
-    public void addNewComponent(Component[] newComponent) {
+    /**
+     * Agrega nuevos componentes al contenedor.
+     *
+     * @param newComponent Un arreglo de nuevos componentes.
+     * @param isNewSetting Indica si la configuración es nueva.
+     */
+    private void addNewComponents(Component[] newComponent, Boolean isNewSetting) {
         for (Component component : newComponent) {
             this.container.add(component);
         }
+
+        if (isNewSetting) {
+            this.overrideDefaultSettings(newComponent, this.componentsDataHashMap);
+        }
+
+        Component lastComponent = this.container.getComponents()[this.container.getComponents().length - 1];
+        int lastHeight = lastComponent.getY()+ lastComponent.getHeight();
+        if (lastHeight > this.container.getHeight()){
+            this.container.setPreferredSize(new Dimension(this.container.getWidth(),lastHeight));
+        }
+
+
     }
 
-    public Component[] getComponentsRoot() {
+    /**
+     * Obtiene los componentes raíz del contenedor.
+     *
+     * @return Un arreglo de componentes.
+     */
+    private Component[] getComponentsRoot() {
         return this.container.getComponents();
-//        return componentsRoot;
+    }
+
+    /**
+     * Establece un listener en el contenedor para manejar los eventos de cambio de tamaño.
+     * Cuando se produce un cambio en el tamaño del contenedor, se restauran los ajustes predeterminados
+     * y se aplican las nuevas configuraciones de Flexbox.
+     *
+     */
+    private void eventReload(JFrame parentJFrames) {
+        parentJFrames.addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                if (getSettingsActive()) {
+                    restoreDefaultSettings();
+                    try {
+                        applyFlexboxSettings();
+                    } catch (Exception ex) {
+                        throw new RuntimeException(ex);
+                    }
+                }
+            }
+        });
     }
 
 
-    private static class ComponentsData {
+    /**
+     * Clase interna que almacena los datos de configuración de un componente.
+     */
+    private class ComponentsData {
         public int sizeWidth = 0;
         public int sizeHeight = 0;
         public int positionX = 0;
         public int positionY = 0;
     }
-
-
 }
-
