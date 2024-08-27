@@ -5,6 +5,7 @@ import org.flexswing.enums.container.AlignItemsEnum;
 import org.flexswing.enums.container.FlexDirectionEnum;
 import org.flexswing.flexbox.FlexJPanel;
 import org.flexswing.flexbox.components.BordererButton;
+import org.flexswing.flexbox.components.BordererLabel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -108,20 +109,20 @@ public class FlexDirectionExam {
         card.add(imageLabel);
 
 
-        JLabel titleLabel = new JLabel(title);
+        BordererLabel titleLabel = new BordererLabel(title);
         titleLabel.setFont(new Font("New Amsterdam Regular", Font.BOLD, 18));
-        titleLabel.setBounds(0,0,150,20);
+//        titleLabel.setBounds(0,0,150,20);
         titleLabel.setForeground(OFF_WHITE);
         card.add(titleLabel);
 
-        JLabel descriptionLabel = new JLabel("<html>" + description + "</html>");
+        BordererLabel descriptionLabel = new BordererLabel(description);
         descriptionLabel.setFont(new Font("New Amsterdam Regular", Font.PLAIN, 16));
-        descriptionLabel.setBounds(0,0,150,18);
+//        descriptionLabel.setBounds(0,0,150,18);
         descriptionLabel.setForeground(OFF_WHITE);
         card.add(descriptionLabel);
 
-        BordererButton moreButton = new BordererButton("Ver más",10,OFF_WHITE,2);
-        moreButton.setFont(new Font("New Amsterdam Regular", Font.BOLD, 18));
+        BordererButton moreButton = new BordererButton("Ver más",15,OFF_WHITE,2,DARK_PURPLE,DEEP_BLUE_BLACK,OFF_WHITE,OFF_WHITE);
+        moreButton.setFont(new Font("New Amsterdam Regular", Font.BOLD, 23));
         moreButton.setBackground(DEEP_BLUE_BLACK);
         moreButton.setForeground(OFF_WHITE);
         moreButton.setBounds(0,0,150,20);
