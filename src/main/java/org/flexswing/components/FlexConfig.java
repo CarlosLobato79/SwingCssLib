@@ -1,6 +1,7 @@
 package org.flexswing.components;
 
 import org.flexswing.enums.container.*;
+import org.flexswing.layout.boxconfig.BoxModelJPanel;
 
 /**
  * Clase que representa la configuración de Flexbox para un contenedor.
@@ -13,65 +14,132 @@ import org.flexswing.enums.container.*;
 public class FlexConfig {
 
     private AlignContentEnum alignContent = null;
-    private DirectionEnum direction = null;
+    private FlexDirectionEnum flexDirection = null;
     private JustifyContentEnum justifyContent = null;
     private AlignItemsEnum alignItems = null;
-    private FlowEnum flow = null;
-    private WrapEnum wrap = null;
+    private FlexFlowEnum flow = null;
+    private FlexWrapEnum wrap = null;
 
+    /**
+     * Obtiene la configuración de alineación del contenido.
+     *
+     * @return La alineación del contenido.
+     */
     public AlignContentEnum getAlignContent() {
         return alignContent;
     }
 
+    /**
+     * Establece la configuración de alineación del contenido.
+     *
+     * @param alignContent La alineación del contenido a establecer.
+     */
     public void setAlignContent(AlignContentEnum alignContent) {
         this.alignContent = alignContent;
     }
 
-    public DirectionEnum getDirection() {
-        return direction;
+    /**
+     * Obtiene la dirección de flexión del contenedor.
+     *
+     * @return La dirección de flexión.
+     */
+    public FlexDirectionEnum getFlexDirection() {
+        return this.flexDirection;
     }
 
-    public void setDirection(DirectionEnum direction) {
-        this.direction = direction;
+    /**
+     * Establece la dirección de flexión del contenedor.
+     *
+     * @param flexDirection La dirección de flexión a establecer.
+     */
+    public void setFlexDirection(FlexDirectionEnum flexDirection) {
+        this.flexDirection = flexDirection;
     }
 
+    /**
+     * Obtiene la configuración de justificación del contenido.
+     *
+     * @return La justificación del contenido.
+     */
     public JustifyContentEnum getJustifyContent() {
         return justifyContent;
     }
 
+    /**
+     * Establece la configuración de justificación del contenido.
+     *
+     * @param justifyContent La justificación del contenido a establecer.
+     */
     public void setJustifyContent(JustifyContentEnum justifyContent) {
         this.justifyContent = justifyContent;
     }
 
+    /**
+     * Obtiene la configuración de alineación de los ítems.
+     *
+     * @return La alineación de los ítems.
+     */
     public AlignItemsEnum getAlignItems() {
         return alignItems;
     }
 
+    /**
+     * Establece la configuración de alineación de los ítems.
+     *
+     * @param alignItems La alineación de los ítems a establecer.
+     */
     public void setAlignItems(AlignItemsEnum alignItems) {
         this.alignItems = alignItems;
     }
 
-    public FlowEnum getFlow() {
+    /**
+     * Obtiene la configuración de flujo de los ítems.
+     *
+     * @return El flujo de los ítems.
+     */
+    public FlexFlowEnum getFlow() {
         return flow;
     }
 
-    public void setFlow(FlowEnum flow) {
+    /**
+     * Establece la configuración de flujo de los ítems.
+     *
+     * @param flow El flujo de los ítems a establecer.
+     */
+    public void setFlow(FlexFlowEnum flow) {
         this.flow = flow;
     }
 
-    public WrapEnum getWrap() {
+    /**
+     * Obtiene la configuración de ajuste (wrap) de los ítems.
+     *
+     * @return La configuración de ajuste (wrap) de los ítems.
+     */
+    public FlexWrapEnum getWrap() {
         return wrap;
     }
 
-    public void setWrap(WrapEnum wrap) {
+    /**
+     * Establece la configuración de ajuste (wrap) de los ítems.
+     *
+     * @param wrap La configuración de ajuste (wrap) a establecer.
+     */
+    public void setWrap(FlexWrapEnum wrap) {
         this.wrap = wrap;
     }
+
+    /**
+     * Devuelve una representación en forma de cadena de la configuración de Flexbox.
+     *
+     * @return Una cadena que representa la configuración de Flexbox.
+     */
+
 
     @Override
     public String toString() {
         return "FlexConfig{" +
                 "alignContent=" + alignContent +
-                ", direction=" + direction +
+                ", direction=" + flexDirection +
                 ", justifyContent=" + justifyContent +
                 ", alignItems=" + alignItems +
                 ", flow=" + flow +
