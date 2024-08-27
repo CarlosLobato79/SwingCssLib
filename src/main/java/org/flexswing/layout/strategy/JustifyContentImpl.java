@@ -1,28 +1,45 @@
-package org.flexswing.layout.config;
+package org.flexswing.layout.strategy;
 
+import org.flexswing.components.FlexConfig;
+import org.flexswing.enums.container.FlexDirectionEnum;
 import org.flexswing.enums.container.JustifyContentEnum;
-import org.flexswing.layout.FlexboxLayoutStrategy;
+import org.flexswing.interfaces.FlexboxLayoutStrategy;
+import sun.reflect.generics.reflectiveObjects.NotImplementedException;
 
-import java.awt.*;
+import java.awt.Component;
 
-public class FlexJustifyContentImplement implements FlexboxLayoutStrategy<JustifyContentEnum> {
+public class JustifyContentImpl implements FlexboxLayoutStrategy<JustifyContentEnum> {
 
 
     @Override
-    public Component[] apply(Component container, JustifyContentEnum strategy, Component[] components) {
+    public Component[] apply(Component container, JustifyContentEnum strategy, Component[] components, FlexConfig flexConfig,Boolean initialConfigApply) {
         switch (strategy){
             case CENTER:
                 break;
             case SPACE_AROUND:
-                return this.spaceAround(container, components);
+
+                if(flexConfig.getFlexDirection() == null || flexConfig.getFlexDirection().equals(FlexDirectionEnum.ROW) || flexConfig.getFlexDirection().equals(FlexDirectionEnum.ROW_REVERSE)){
+                    return this.spaceAroundRow(container, components);
+                }
+
+                if(flexConfig.getFlexDirection().equals(FlexDirectionEnum.COLUMN) || flexConfig.getFlexDirection().equals(FlexDirectionEnum.COLUMN_REVERSE) ){
+                    return this.spaceAroundColumn(container, components);
+                }
+
+
+
             case SPACE_BETWEEN:
                 break;
         }
 
-        return null;
+        return components;
     }
 
-    public Component[] spaceAround(Component container, Component[] components) {
+    private Component[] spaceAroundColumn(Component container, Component[] components) {
+        throw new NotImplementedException();
+    }
+
+    private Component[] spaceAroundRow(Component container, Component[] components) {
         Component[] updateComponents = new Component[components.length];
         int summatoryOfWidthOfComponents = 0;
         int spaceAroundCalc = 0;
@@ -44,6 +61,7 @@ public class FlexJustifyContentImplement implements FlexboxLayoutStrategy<Justif
 
         //      Overflow behavior
         if(thereIsOverflow){
+            spaceAroundCalc = (summatoryOfWidthOfComponents - container.getWidth()) / components.length;
             overflowItemSize = (int) Math.ceil(container.getWidth() / components.length);
         }
       
