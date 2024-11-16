@@ -1,7 +1,6 @@
 package org.flexswing.interfaces;
 
 import org.flexswing.components.FlexConfig;
-import org.flexswing.enums.container.FlexFlowEnum;
 
 import java.awt.*;
 

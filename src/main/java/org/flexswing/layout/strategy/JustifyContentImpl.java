@@ -1,32 +1,29 @@
 package org.flexswing.layout.strategy;
 
 import org.flexswing.components.FlexConfig;
-import org.flexswing.enums.container.FlexDirectionEnum;
-import org.flexswing.enums.container.JustifyContentEnum;
+import org.flexswing.enums.container.FlexDirection;
+import org.flexswing.enums.container.JustifyContent;
 import org.flexswing.interfaces.FlexboxLayoutStrategy;
-import sun.reflect.generics.reflectiveObjects.NotImplementedException;
 
-import java.awt.Component;
+import java.awt.*;
 
-public class JustifyContentImpl implements FlexboxLayoutStrategy<JustifyContentEnum> {
+public class JustifyContentImpl implements FlexboxLayoutStrategy<JustifyContent> {
 
 
     @Override
-    public Component[] apply(Component container, JustifyContentEnum strategy, Component[] components, FlexConfig flexConfig,Boolean initialConfigApply) {
-        switch (strategy){
+    public Component[] apply(Component container, JustifyContent strategy, Component[] components, FlexConfig flexConfig, Boolean initialConfigApply) {
+        switch (strategy) {
             case CENTER:
                 break;
             case SPACE_AROUND:
 
-                if(flexConfig.getFlexDirection() == null || flexConfig.getFlexDirection().equals(FlexDirectionEnum.ROW) || flexConfig.getFlexDirection().equals(FlexDirectionEnum.ROW_REVERSE)){
+                if (flexConfig.getFlexDirection() == null || flexConfig.getFlexDirection().equals(FlexDirection.ROW) || flexConfig.getFlexDirection().equals(FlexDirection.ROW_REVERSE)) {
                     return this.spaceAroundRow(container, components);
                 }
 
-                if(flexConfig.getFlexDirection().equals(FlexDirectionEnum.COLUMN) || flexConfig.getFlexDirection().equals(FlexDirectionEnum.COLUMN_REVERSE) ){
+                if (flexConfig.getFlexDirection().equals(FlexDirection.COLUMN) || flexConfig.getFlexDirection().equals(FlexDirection.COLUMN_REVERSE)) {
                     return this.spaceAroundColumn(container, components);
                 }
-
-
 
             case SPACE_BETWEEN:
                 break;
@@ -35,11 +32,8 @@ public class JustifyContentImpl implements FlexboxLayoutStrategy<JustifyContentE
         return components;
     }
 
-    private Component[] spaceAroundColumn(Component container, Component[] components) {
-        throw new NotImplementedException();
-    }
-
     private Component[] spaceAroundRow(Component container, Component[] components) {
+
         Component[] updateComponents = new Component[components.length];
         int summatoryOfWidthOfComponents = 0;
         int spaceAroundCalc = 0;
@@ -49,38 +43,44 @@ public class JustifyContentImpl implements FlexboxLayoutStrategy<JustifyContentE
         boolean thereIsOverflow = false;
         int overflowItemSize = 0;
 
-//      full width summation of each child
-        for(int i=0; i < components.length ; i++){
+        //      full width summation of each child
+        for (int i = 0; i < components.length; i++) {
             summatoryOfWidthOfComponents += components[i].getWidth();
             amountOfItemForCalc++;
-            if(summatoryOfWidthOfComponents >= container.getWidth()){
+            if (summatoryOfWidthOfComponents >= container.getWidth()) {
                 thereIsOverflow = true;
                 break;
             }
         }
 
         //      Overflow behavior
-        if(thereIsOverflow){
+        if (thereIsOverflow) {
+
             spaceAroundCalc = (summatoryOfWidthOfComponents - container.getWidth()) / components.length;
-            overflowItemSize = (int) Math.ceil(container.getWidth() / components.length);
+            overflowItemSize = (int) Math.ceil(container.getWidth() / (components.length + 1));
         }
-      
-        if(!thereIsOverflow){
+
+        if (!thereIsOverflow) {
             spaceAroundCalc = (int) Math.ceil((container.getWidth() - summatoryOfWidthOfComponents) / (amountOfItemForCalc + 1));
         }
 
         positionOfItemX = spaceAroundCalc;
 
-        for(int i=0; i < components.length; i++){
+        for (int i = 0; i < components.length; i++) {
             Component component = components[i];
             int componentWidth = (!thereIsOverflow) ? component.getWidth() : overflowItemSize;
-            if( i > 0 ){
-                positionOfItemX += componentWidth + spaceAroundCalc;
+
+            if (i > 0) {
+                positionOfItemX += components[i - 1].getWidth() + spaceAroundCalc;
             }
-            component.setBounds(positionOfItemX,component.getY(),componentWidth,component.getHeight());
+            component.setBounds(positionOfItemX, component.getY(), componentWidth, component.getHeight());
             updateComponents[i] = component;
         }
         return updateComponents;
+    }
+
+    private Component[] spaceAroundColumn(Component container, Component[] components) {
+        return null;
     }
 
 }

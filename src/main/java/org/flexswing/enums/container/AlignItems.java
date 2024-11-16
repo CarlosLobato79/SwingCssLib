@@ -4,7 +4,7 @@ package org.flexswing.enums.container;
  * Enum que define las opciones de alineación de los elementos dentro de un contenedor Flexbox.
  * Utilizado para especificar cómo se alinean los elementos a lo largo del eje transversal en un contenedor Flexbox.
  */
-public enum AlignItemsEnum {
+public enum AlignItems {
 
     /**
      * Alinea los elementos al inicio del contenedor en el eje transversal.

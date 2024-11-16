@@ -1,5 +1,7 @@
 package org.flexswing.flexbox.components;
 
+import org.flexswing.utils.StringValues;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
@@ -19,6 +21,8 @@ public class BordererButton extends JButton {
         this.borderRadius = 0;
         this.borderColor = Color.BLACK;
         this.borderWidth = 0;
+        Dimension size = new StringValues().getButtonSizeByItsText(this);
+        this.setBounds(this.getX(), this.getY(), size.width, size.height);
     }
 
     public BordererButton(String text, int borderRadius, Color borderColor, int borderWidth) {
@@ -27,6 +31,8 @@ public class BordererButton extends JButton {
         this.borderColor = borderColor;
         this.borderWidth = borderWidth;
         this.removeFillAndFocusPainted();
+        Dimension size = new StringValues().getButtonSizeByItsText(this);
+        this.setBounds(this.getX(), this.getY(), size.width, size.height);
     }
 
     public BordererButton(String text, int borderRadius, Color borderColor, int borderWidth,Color buttomColor, Color hoverColor,Color colorText,Color colorTextHover){
@@ -34,9 +40,9 @@ public class BordererButton extends JButton {
         this.borderRadius = borderRadius;
         this.borderColor = borderColor;
         this.borderWidth = borderWidth;
-
         this.setHover(buttomColor,hoverColor,colorText,colorTextHover);
-
+        Dimension size = new StringValues().getButtonSizeByItsText(this);
+        this.setBounds(this.getX(), this.getY(), size.width, size.height);
     }
 
     private void initialize() {

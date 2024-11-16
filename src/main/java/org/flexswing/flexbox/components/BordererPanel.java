@@ -5,14 +5,15 @@ import java.awt.*;
 
 public abstract class BordererPanel extends JPanel {
 
-    private int borderRadius;
-    private Color borderColor;
-    private int borderWidth;
+    private final int borderRadius;
+    private final Color borderColor;
+    private final int borderWidth;
 
     public BordererPanel() {
         this.borderRadius = 0;
         this.borderColor = null;
         this.borderWidth = 0;
+        this.setOpaque(false);
     }
 
     public BordererPanel(int borderRadius, Color borderColor, int borderWidth) {
@@ -36,6 +37,8 @@ public abstract class BordererPanel extends JPanel {
                 borderRadius, borderRadius);
 
         g2.dispose();
+
+
     }
 
     @Override
@@ -50,4 +53,6 @@ public abstract class BordererPanel extends JPanel {
 
         g2.dispose();
     }
+
+
 }

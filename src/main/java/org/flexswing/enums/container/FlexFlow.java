@@ -3,7 +3,7 @@ package org.flexswing.enums.container;
 /**
  * Enum que define las combinaciones posibles para la propiedad `flex-flow` en un contenedor Flexbox.
  */
-public enum FlexFlowEnum {
+public enum FlexFlow {
     /**
      * Dirección horizontal (de izquierda a derecha) sin envoltura.
      */

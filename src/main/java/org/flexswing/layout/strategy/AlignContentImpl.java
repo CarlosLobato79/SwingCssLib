@@ -1,15 +1,15 @@
 package org.flexswing.layout.strategy;
 
 import org.flexswing.components.FlexConfig;
-import org.flexswing.enums.container.AlignContentEnum;
+import org.flexswing.enums.container.AlignContent;
 import org.flexswing.interfaces.FlexboxLayoutStrategy;
 
-import java.awt.Component;
+import java.awt.*;
 
-public class AlignContentImpl implements FlexboxLayoutStrategy<AlignContentEnum> {
+public class AlignContentImpl implements FlexboxLayoutStrategy<AlignContent> {
 
     @Override
-    public Component[] apply(Component container, AlignContentEnum estrategia, Component[] component, FlexConfig config,Boolean initialConfigApply) {
+    public Component[] apply(Component container, AlignContent estrategia, Component[] component, FlexConfig config, Boolean initialConfigApply) {
         return null;
     }
 }

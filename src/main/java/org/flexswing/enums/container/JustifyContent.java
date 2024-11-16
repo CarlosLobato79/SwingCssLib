@@ -4,7 +4,7 @@ package org.flexswing.enums.container;
  * Enum que define la justificación del contenido dentro de un contenedor Flexbox.
  * Utilizado para especificar cómo se distribuye el espacio libre a lo largo del eje principal del contenedor.
  */
-public enum JustifyContentEnum {
+public enum JustifyContent {
 
     /**
      * Justifica el contenido al inicio del contenedor.

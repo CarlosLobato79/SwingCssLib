@@ -1,30 +1,25 @@
 package org.flexswing.layout.boxconfig;
 
-import javax.swing.*;
+public class PaddingConfig {
 
-public abstract class BoxModelJPanel {
-    private JPanel parentPanel;
     int paddingUp;
     int paddingLeft;
     int paddingRight;
     int paddingBottom;
 
-    public BoxModelJPanel() {
-        parentPanel = new JPanel();
 
-    }
-
-    public BoxModelJPanel(int x, int y) {
+    public PaddingConfig(int x, int y) {
         this.paddingUp = x;
-        this.paddingBottom = x;
+        this.paddingBottom = (x * 2);
         this.paddingLeft = y;
-        this.paddingRight = x;
+        this.paddingRight = (y * 2);
     }
-    public BoxModelJPanel(int paddingUp, int paddingLeft, int paddingRight, int paddingBottom) {
+
+    public PaddingConfig(int paddingUp, int paddingLeft, int paddingRight, int paddingBottom) {
         this.paddingUp = paddingUp;
         this.paddingLeft = paddingLeft;
-        this.paddingRight = paddingRight;
-        this.paddingBottom = paddingBottom;
+        this.paddingRight = paddingRight * 2;
+        this.paddingBottom = paddingBottom * 2;
     }
 
     public int getPaddingUp() {
@@ -61,7 +56,7 @@ public abstract class BoxModelJPanel {
 
     @Override
     public String toString() {
-        return "BoxModelJPanel{" +
+        return "PaddingConfig{" +
                 "up=" + paddingUp +
                 ", left=" + paddingLeft +
                 ", right=" + paddingRight +

@@ -3,7 +3,7 @@ package org.flexswing.enums.container;
 /**
  * Enum que define las opciones disponibles para la propiedad `flex-wrap` en un contenedor Flexbox.
  */
-public enum FlexWrapEnum {
+public enum FlexWrap {
     /**
      * Los ítems no se envuelven, se colocan en una sola línea.
      */

@@ -4,7 +4,7 @@ package org.flexswing.enums.container;
  * Enum que define la dirección del layout en un contenedor Flexbox.
  * Utilizado para especificar la dirección en la que los elementos se distribuyen dentro del contenedor.
  */
-public enum FlexDirectionEnum {
+public enum FlexDirection {
 
     /**
      * Dirección horizontal, de izquierda a derecha. Los elementos se colocan en una fila.

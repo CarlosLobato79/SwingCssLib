@@ -1,22 +1,22 @@
 package org.flexswing.layout.strategy;
 
 import org.flexswing.components.FlexConfig;
-import org.flexswing.enums.container.FlexFlowEnum;
+import org.flexswing.enums.container.FlexFlow;
 import org.flexswing.interfaces.FlexboxLayoutStrategy;
 
-import java.awt.Component;
+import java.awt.*;
 
-public class FlexFLowImpl implements FlexboxLayoutStrategy<FlexFlowEnum> {
+public class FlexFLowImpl implements FlexboxLayoutStrategy<FlexFlow> {
 
     private FlexDirectionImpl flexDirectionImpl = new FlexDirectionImpl();
     private FlexWrapImpl flexWrapImpl = new FlexWrapImpl();
 
     @Override
-    public Component[] apply(Component container, FlexFlowEnum estrategia, Component[] components, FlexConfig flexConfig,Boolean initialConfigApply) {
+    public Component[] apply(Component container, FlexFlow estrategia, Component[] components, FlexConfig flexConfig, Boolean initialConfigApply) {
 //        switch (estrategia) {
 //            case COLUMN_NOWRAP:
-//                components = flexDirectionImpl.apply(container, FlexDirectionEnum.COLUMN,components,flexConfig,true);
-//                components = flexWrapImpl.apply(container, FlexWrapEnum.NOWRAP,components,flexConfig,false);
+//                components = flexDirectionImpl.apply(container, FlexDirection.COLUMN,components,flexConfig,true);
+//                components = flexWrapImpl.apply(container, FlexWrap.NOWRAP,components,flexConfig,false);
 //
 //        }
         throw new UnsupportedOperationException("Not supported yet.");

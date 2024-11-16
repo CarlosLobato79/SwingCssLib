@@ -5,7 +5,8 @@ package org.flexswing.enums.container;
  * Utilizado para especificar cómo se distribuye el espacio entre y alrededor de los elementos
  * en un contenedor Flexbox.
  */
-public enum AlignContentEnum {
+public enum AlignContent {
+
 
     /**
      * Alinea el contenido al inicio del contenedor.

@@ -1,149 +1,186 @@
 package org.flexswing.components;
 
-import org.flexswing.enums.container.*;
-import org.flexswing.layout.boxconfig.BoxModelJPanel;
+import org.flexswing.enums.container.AlignContent;
+import org.flexswing.enums.container.AlignItems;
+import org.flexswing.enums.container.FlexDirection;
+import org.flexswing.enums.container.FlexFlow;
+import org.flexswing.enums.container.FlexWrap;
+import org.flexswing.enums.container.JustifyContent;
 
 /**
- * Clase que representa la configuración de Flexbox para un contenedor.
- * Esta clase permite definir la alineación, dirección y justificación del contenido dentro de un contenedor Flexbox,
- * además de la alineación de los ítems, el flujo de los ítems y el ajuste de los ítems cuando no caben en una sola línea.
- *
- * La configuración de Flexbox se usa para aplicar estilos y comportamientos similares a los del Flexbox en CSS
- * para la distribución de componentes en un contenedor de la biblioteca FlexSwing.
+ * Clase que representa la configuración de Flexbox para un contenedor. Esta clase permite definir
+ * la alineación, dirección y justificación del contenido dentro de un contenedor Flexbox, además de
+ * la alineación de los ítems, el flujo de los ítems y el ajuste de los ítems cuando no caben en una
+ * sola línea.
+ * <p>
+ * La configuración de Flexbox se usa para aplicar estilos y comportamientos similares a los del
+ * Flexbox en CSS para la distribución de componentes en un contenedor de la biblioteca FlexSwing.
  */
 public class FlexConfig {
 
-    private AlignContentEnum alignContent = null;
-    private FlexDirectionEnum flexDirection = null;
-    private JustifyContentEnum justifyContent = null;
-    private AlignItemsEnum alignItems = null;
-    private FlexFlowEnum flow = null;
-    private FlexWrapEnum wrap = null;
+    private AlignContent alignContent = null;
+    private FlexDirection flexDirection = null;
+    private JustifyContent justifyContent = null;
+    private AlignItems alignItems = null;
+    private FlexFlow flow = null;
+    private FlexWrap wrap = null;
+
+    // Constructor privado para que solo pueda ser instanciado desde el Builder
+    private FlexConfig() {
+    }
+
+    // Getters para acceder a los valores de las propiedades
 
     /**
-     * Obtiene la configuración de alineación del contenido.
+     * Obtiene la alineación del contenido.
      *
      * @return La alineación del contenido.
      */
-    public AlignContentEnum getAlignContent() {
+    public AlignContent getAlignContent() {
         return alignContent;
     }
 
     /**
-     * Establece la configuración de alineación del contenido.
-     *
-     * @param alignContent La alineación del contenido a establecer.
-     */
-    public void setAlignContent(AlignContentEnum alignContent) {
-        this.alignContent = alignContent;
-    }
-
-    /**
-     * Obtiene la dirección de flexión del contenedor.
+     * Obtiene la dirección de flexión.
      *
      * @return La dirección de flexión.
      */
-    public FlexDirectionEnum getFlexDirection() {
-        return this.flexDirection;
+    public FlexDirection getFlexDirection() {
+        return flexDirection;
     }
 
     /**
-     * Establece la dirección de flexión del contenedor.
-     *
-     * @param flexDirection La dirección de flexión a establecer.
-     */
-    public void setFlexDirection(FlexDirectionEnum flexDirection) {
-        this.flexDirection = flexDirection;
-    }
-
-    /**
-     * Obtiene la configuración de justificación del contenido.
+     * Obtiene la justificación del contenido.
      *
      * @return La justificación del contenido.
      */
-    public JustifyContentEnum getJustifyContent() {
+    public JustifyContent getJustifyContent() {
         return justifyContent;
     }
 
     /**
-     * Establece la configuración de justificación del contenido.
-     *
-     * @param justifyContent La justificación del contenido a establecer.
-     */
-    public void setJustifyContent(JustifyContentEnum justifyContent) {
-        this.justifyContent = justifyContent;
-    }
-
-    /**
-     * Obtiene la configuración de alineación de los ítems.
+     * Obtiene la alineación de los ítems.
      *
      * @return La alineación de los ítems.
      */
-    public AlignItemsEnum getAlignItems() {
+    public AlignItems getAlignItems() {
         return alignItems;
     }
 
     /**
-     * Establece la configuración de alineación de los ítems.
-     *
-     * @param alignItems La alineación de los ítems a establecer.
-     */
-    public void setAlignItems(AlignItemsEnum alignItems) {
-        this.alignItems = alignItems;
-    }
-
-    /**
-     * Obtiene la configuración de flujo de los ítems.
+     * Obtiene el flujo de los ítems.
      *
      * @return El flujo de los ítems.
      */
-    public FlexFlowEnum getFlow() {
+    public FlexFlow getFlow() {
         return flow;
     }
 
     /**
-     * Establece la configuración de flujo de los ítems.
+     * Obtiene el ajuste (wrap) de los ítems.
      *
-     * @param flow El flujo de los ítems a establecer.
+     * @return El ajuste (wrap) de los ítems.
      */
-    public void setFlow(FlexFlowEnum flow) {
-        this.flow = flow;
-    }
-
-    /**
-     * Obtiene la configuración de ajuste (wrap) de los ítems.
-     *
-     * @return La configuración de ajuste (wrap) de los ítems.
-     */
-    public FlexWrapEnum getWrap() {
+    public FlexWrap getWrap() {
         return wrap;
     }
 
-    /**
-     * Establece la configuración de ajuste (wrap) de los ítems.
-     *
-     * @param wrap La configuración de ajuste (wrap) a establecer.
-     */
-    public void setWrap(FlexWrapEnum wrap) {
-        this.wrap = wrap;
+    public boolean isAlignContentSet() {
+        return this.alignContent != null;
     }
 
-    /**
-     * Devuelve una representación en forma de cadena de la configuración de Flexbox.
-     *
-     * @return Una cadena que representa la configuración de Flexbox.
-     */
+    public boolean isFlexDirectionSet() {
+        return this.flexDirection != null;
+    }
 
+    public boolean isJustifyContentSet() {
+        return this.justifyContent != null;
+    }
+
+    public boolean isAlignItemsSet() {
+        return this.alignItems != null;
+    }
+
+    public boolean isFlowSet() {
+        return this.flow != null;
+    }
+
+    public boolean isWrapSet() {
+        return this.wrap != null;
+    }
+
+    public boolean isAnyFieldNull() {
+        return this.alignContent == null || this.flexDirection == null ||
+            this.justifyContent == null || this.alignItems == null ||
+            this.flow == null || this.wrap == null;
+    }
 
     @Override
     public String toString() {
         return "FlexConfig{" +
-                "alignContent=" + alignContent +
-                ", direction=" + flexDirection +
-                ", justifyContent=" + justifyContent +
-                ", alignItems=" + alignItems +
-                ", flow=" + flow +
-                ", wrap=" + wrap +
-                '}';
+            "alignContent=" + alignContent +
+            ", direction=" + flexDirection +
+            ", justifyContent=" + justifyContent +
+            ", alignItems=" + alignItems +
+            ", flow=" + flow +
+            ", wrap=" + wrap +
+            '}';
+    }
+
+    /**
+     * Clase interna estática para implementar el patrón Builder.
+     */
+    public static class Builder {
+
+        private AlignContent alignContent;
+        private FlexDirection flexDirection;
+        private JustifyContent justifyContent;
+        private AlignItems alignItems;
+        private FlexFlow flow;
+        private FlexWrap wrap;
+
+        public Builder() {
+        }
+
+        public Builder setAlignContent(AlignContent alignContent) {
+            this.alignContent = alignContent;
+            return this;
+        }
+
+        public Builder setFlexDirection(FlexDirection flexDirection) {
+            this.flexDirection = flexDirection;
+            return this;
+        }
+
+        public Builder setJustifyContent(JustifyContent justifyContent) {
+            this.justifyContent = justifyContent;
+            return this;
+        }
+
+        public Builder setAlignItems(AlignItems alignItems) {
+            this.alignItems = alignItems;
+            return this;
+        }
+
+        public Builder setFlow(FlexFlow flow) {
+            this.flow = flow;
+            return this;
+        }
+
+        public Builder setWrap(FlexWrap wrap) {
+            this.wrap = wrap;
+            return this;
+        }
+
+        public FlexConfig build() {
+            FlexConfig config = new FlexConfig();
+            config.alignContent = this.alignContent;
+            config.flexDirection = this.flexDirection;
+            config.justifyContent = this.justifyContent;
+            config.alignItems = this.alignItems;
+            config.flow = this.flow;
+            config.wrap = this.wrap;
+            return config;
+        }
     }
 }

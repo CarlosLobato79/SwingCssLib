@@ -2,25 +2,25 @@ package org.flexswing.layout.strategy;
 
 import org.flexswing.algorithms.OrderingArray;
 import org.flexswing.components.FlexConfig;
-import org.flexswing.enums.container.FlexDirectionEnum;
+import org.flexswing.enums.container.FlexDirection;
 import org.flexswing.interfaces.FlexboxLayoutStrategy;
 import sun.reflect.generics.reflectiveObjects.NotImplementedException;
 
 import java.awt.*;
 
-public class FlexDirectionImpl implements FlexboxLayoutStrategy<FlexDirectionEnum> {
+public class FlexDirectionImpl implements FlexboxLayoutStrategy<FlexDirection> {
 
     private OrderingArray orderingArray = new OrderingArray();
 
     @Override
-    public Component[] apply(Component container, FlexDirectionEnum strategy, Component[] components, FlexConfig flexConfig,Boolean initialConfigApply) {
+    public Component[] apply(Component container, FlexDirection strategy, Component[] components, FlexConfig flexConfig, Boolean initialConfigApply) {
         switch (strategy) {
             case ROW:
-                return this.row(container,components);
+                return this.row(container, components);
             case COLUMN:
-                return this.column(container,components);
+                return this.column(container, components);
             case ROW_REVERSE:
-                return this.rowReverse(container,components,initialConfigApply);
+                return this.rowReverse(container, components, initialConfigApply);
             case COLUMN_REVERSE:
                 return this.columnReverse(container, components, initialConfigApply);
         }
@@ -32,7 +32,7 @@ public class FlexDirectionImpl implements FlexboxLayoutStrategy<FlexDirectionEnu
         int positionWitdh = 0;
         for (int i = 0; i < components.length; i++) {
             Component component = components[i];
-            if (i > 0){
+            if (i > 0) {
                 positionWitdh += components[i - 1].getWidth();
             }
             component.setBounds(positionWitdh, component.getY(), component.getWidth(), component.getHeight());
@@ -48,7 +48,7 @@ public class FlexDirectionImpl implements FlexboxLayoutStrategy<FlexDirectionEnu
         int positionHeight = 0;
         for (int i = 0; i < components.length; i++) {
             Component component = components[i];
-            if (i > 0){
+            if (i > 0) {
                 positionHeight += components[i - 1].getHeight();
 
             }
@@ -62,9 +62,9 @@ public class FlexDirectionImpl implements FlexboxLayoutStrategy<FlexDirectionEnu
         Component[] componentsReverse;
         int maxWidthOfComponets = container.getWidth();
         //Invertimos
-        if(!initialConfigApply){
-           componentsReverse = this.orderingArray.invert(components);
-        }else {
+        if (!initialConfigApply) {
+            componentsReverse = this.orderingArray.invert(components);
+        } else {
             componentsReverse = components.clone();
         }
         for (int i = componentsReverse.length - 1; i >= 0; i--) {
@@ -78,13 +78,13 @@ public class FlexDirectionImpl implements FlexboxLayoutStrategy<FlexDirectionEnu
     }
 
 
-    private Component[] columnReverse(Component container, Component[] components,Boolean initialConfigApply) {
+    private Component[] columnReverse(Component container, Component[] components, Boolean initialConfigApply) {
         Component[] componentsReverse;
         int maxHeightOfComponents = container.getHeight();
         //Invertimos
-        if(!initialConfigApply){
+        if (!initialConfigApply) {
             componentsReverse = this.orderingArray.invert(components);
-        }else {
+        } else {
             componentsReverse = components.clone();
         }
 
