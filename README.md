@@ -159,7 +159,7 @@ La salida queda en `swingcss-library/target/javadoc/apidocs/index.html`. Durante
 
 ## Integración continua
 
-GitHub Actions ejecuta las pruebas de `swingcss-library` en cada PR hacia `main`, usando Java 8. Para aceptar ese control como requisito de merge, activa la protección de `main` en GitHub y marca como obligatoria la verificación **Java 8 tests**.
+GitHub Actions ejecuta las pruebas de `swingcss-library` en los PR de `dev` hacia `main`, usando Java 8. Para aceptar ese control como requisito de merge, activa la protección de `main` en GitHub y marca como obligatoria la verificación **Java 8 tests**.
 
 Las pruebas se ejecutan localmente desde la raíz con:
 
@@ -169,7 +169,7 @@ mvn test
 
 ## Releases de GitHub
 
-Al subir un tag con formato `vMAJOR.MINOR.PATCH` —por ejemplo, `v1.2.3`— cuyo commit ya esté contenido en `main`, el workflow de release:
+El tag es la fuente única de la versión. Al subir un tag con formato `vMAJOR.MINOR.PATCH` —por ejemplo, `v0.0.0`— cuyo commit ya esté contenido en `main`, el workflow usa `0.0.0` como versión Maven y crea el GitHub Release `v0.0.0` con los artefactos `swingcss-library-0.0.0*.jar`:
 
 1. verifica el formato del tag y que pertenezca a `main`;
 2. establece la versión Maven a partir del tag;
@@ -181,11 +181,11 @@ Después de integrar el código aprobado a `main`, se crea y se sube el tag así
 ```bash
 git checkout main
 git pull --ff-only
-git tag v1.2.3
-git push origin v1.2.3
+git tag v0.0.0
+git push origin v0.0.0
 ```
 
-Este workflow publica los binarios en GitHub Releases; no los publica en Maven Central.
+El siguiente release usa otro tag, por ejemplo `v0.0.1` para una corrección o `v0.1.0` para una funcionalidad compatible. El workflow rechaza tags que no sigan el formato o cuyo commit no esté en `main`. Publica los artefactos en GitHub Releases; no los publica en Maven Central.
 
 ## Landing page
 

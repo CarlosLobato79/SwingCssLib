@@ -16,6 +16,8 @@ concurrency:
 jobs:
   test:
     name: Java 8 tests
+    # This gate is for the integration flow from dev into main.
+    if: github.event.pull_request.head.ref == 'dev'
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
