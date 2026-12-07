@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="FlexSwing: layouts inspirados en CSS Flexbox para crear interfaces de escritorio con Java Swing.">
+  <title>FlexSwing — layouts flexibles para Java Swing</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="FlexSwing, inicio"><span class="brand-mark">F</span><span>Flex<span class="accent">Swing</span></span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#ejemplo">Ejemplo</a>
+      <a href="#instalacion">Instalación</a>
+    </nav>
+    <a class="nav-link" href="https://github.com/CarlosLobato79/SwingCssLib" target="_blank" rel="noreferrer">Ver en GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> Biblioteca open source para Java</div>
+        <h1>Layouts flexibles.<br><span class="gradient-text">Hechos para Swing.</span></h1>
+        <p class="hero-description">Usa propiedades inspiradas en CSS Flexbox para organizar componentes de escritorio con Java. Configura dirección, alineación, espacios y bordes desde tu código.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#instalacion">Comienza a usarlo <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="https://github.com/CarlosLobato79/SwingCssLib" target="_blank" rel="noreferrer">Explorar el código <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta"><span>Java 8+</span><i></i><span>Swing</span><i></i><span>Licencia MIT</span></div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/flexswing-cover.png" alt="Paneles de interfaz con bordes redondeados dispuestos en filas flexibles">
+        <div class="art-glow"></div>
+      </div>
+    </section>
+
+    <section class="principle wrap" aria-label="Descripción del proyecto">
+      <p>La familiaridad de las reglas CSS, <strong>directamente en tus aplicaciones Swing.</strong></p>
+      <span class="code-chip">sin archivos .css</span>
+    </section>
+
+    <section class="section wrap" id="funcionalidades">
+      <div class="section-heading">
+        <div class="eyebrow">LO QUE PUEDES CONFIGURAR</div>
+        <h2>Diseña la distribución<br>desde Java.</h2>
+        <p>Propiedades claras para controlar cómo se distribuyen y presentan los componentes.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-large">
+          <div class="feature-icon icon-flex" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <h3>Flexbox para Swing</h3>
+          <p>Organiza componentes en filas o columnas, permite que se ajusten y controla la alineación y distribución del espacio.</p>
+          <div class="property-list"><span>flex-direction</span><span>flex-wrap</span><span>justify-content</span><span>align-items</span></div>
+          <div class="mini-layout" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-radius" aria-hidden="true">◜</div>
+          <h3>Bordes redondeados</h3>
+          <p>Personaliza radio, color y grosor del borde en paneles compatibles.</p>
+          <div class="radius-demo" aria-hidden="true"></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-space" aria-hidden="true">↔</div>
+          <h3>Padding y margin</h3>
+          <p>Define el espacio interior del contenedor y la separación exterior de cada componente.</p>
+          <div class="space-demo" aria-hidden="true"><span></span><b></b><span></span></div>
+        </article>
+      </div>
+      <p class="note"><span aria-hidden="true">i</span> FlexSwing se inspira en CSS; no es un navegador ni interpreta hojas de estilo `.css`.</p>
+    </section>
+
+    <section class="code-section" id="ejemplo">
+      <div class="wrap code-layout">
+        <div class="code-copy">
+          <div class="eyebrow">UNA API FAMILIAR</div>
+          <h2>Declara las reglas.<br>Deja que el layout<br>ordene los componentes.</h2>
+          <p>Construye una configuración con un builder y aplícala a un `FlexJPanel`. Las propiedades que no necesitas se pueden dejar sin configurar.</p>
+          <a class="text-link" href="https://github.com/CarlosLobato79/SwingCssLib#inicio-rápido" target="_blank" rel="noreferrer">Ver guía de uso completa <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="code-window" role="img" aria-label="Ejemplo de código Java para configurar Flexbox">
+          <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>FlexConfig.java</span><span class="java-label">JAVA</span></div>
+          <pre><code><span class="line"><em>1</em> <b>FlexConfig</b> layout = <b>new</b> FlexConfig.Builder()</span>
+<span class="line"><em>2</em>     .setFlow(FlexFlow.<strong>ROW_WRAP</strong>)</span>
+<span class="line"><em>3</em>     .setJustifyContent(</span>
+<span class="line"><em>4</em>         JustifyContent.<strong>SPACE_AROUND</strong>)</span>
+<span class="line"><em>5</em>     .setAlignItems(AlignItems.<strong>CENTER</strong>)</span>
+<span class="line"><em>6</em>     .build();</span>
+<span class="line blank"><em>7</em></span>
+<span class="line"><em>8</em> FlexJPanel panel = <b>new</b> FlexJPanel(</span>
+<span class="line"><em>9</em>     20, Color.DARK_GRAY, 2, layout, frame,</span>
+<span class="line"><em>10</em>     <b>new</b> PaddingConfig(16, 16));</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section install-section wrap" id="instalacion">
+      <div class="install-heading">
+        <div class="eyebrow">EMPIEZA EN TU PROYECTO</div>
+        <h2>Compila. Prueba.<br>Construye tu interfaz.</h2>
+        <p>Clona el repositorio y ejecuta el playground para probar las propiedades visualmente.</p>
+      </div>
+      <div class="install-cards">
+        <article class="install-card"><span class="step-number">01</span><h3>Clona el proyecto</h3><div class="terminal"><span>$</span> git clone https://github.com/CarlosLobato79/SwingCssLib.git</div></article>
+        <article class="install-card"><span class="step-number">02</span><h3>Compila y ejecuta la demo</h3><div class="terminal terminal-stack"><span>$</span> mvn install<br><span>$</span> mvn -f swingcss-demo/pom.xml exec:java</div></article>
+      </div>
+      <div class="maven-callout"><div><strong>¿Buscas la dependencia Maven?</strong><p>El proyecto todavía no tiene una versión publicada en Maven Central. La instalación estará disponible cuando se complete el primer release.</p></div><a href="https://github.com/CarlosLobato79/SwingCssLib/releases" target="_blank" rel="noreferrer">Ver releases <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="open-source">
+      <div class="wrap open-source-inner">
+        <div><div class="eyebrow">PROYECTO ABIERTO</div><h2>Hecho para aprender,<br>experimentar y construir.</h2><p>FlexSwing está disponible bajo licencia MIT. Explora el código, ejecuta la demo y aporta mejoras.</p></div>
+        <div class="open-actions"><a class="button button-primary" href="https://github.com/CarlosLobato79/SwingCssLib" target="_blank" rel="noreferrer">Visitar el repositorio <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/CarlosLobato79/SwingCssLib/blob/main/README.md" target="_blank" rel="noreferrer">Leer documentación</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap"><a class="brand" href="#inicio"><span class="brand-mark">F</span><span>Flex<span class="accent">Swing</span></span></a><span>Java Swing, con layout flexible.</span><a href="https://github.com/CarlosLobato79/SwingCssLib/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a><span>© 2026 Carlos Lobato</span></footer>
+</body>
+</html>

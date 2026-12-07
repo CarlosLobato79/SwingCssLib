@@ -1,66 +1,221 @@
-# FlexSwing Library
+# FlexSwing
 
-FlexSwing es una biblioteca de Java que implementa el comportamiento de Flexbox de CSS en aplicaciones Java Swing. Esta librería permite crear diseños flexibles y responsivos en aplicaciones de escritorio usando Swing, imitando el comportamiento y la flexibilidad de los contenedores Flexbox en CSS.
+![Portada de FlexSwing](docs/assets/flexswing-cover.png)
 
-## Contenidos
+FlexSwing es una biblioteca Java para construir interfaces de escritorio con Swing mediante propiedades de layout y estilo inspiradas en CSS. Permite distribuir componentes con reglas de Flexbox y configurar aspectos visuales de paneles, como esquinas redondeadas, espacio interior y espacio exterior.
 
-- [Características](#características)
-- [Requisitos](#requisitos)
-- [Instalación](#instalación)
-- [Uso](#uso)
-- [Contribución](#contribución)
-- [Licencia](#licencia)
+La configuración se realiza desde Java. FlexSwing **no interpreta archivos `.css`** ni sustituye a Swing: agrega una API de layout y componentes que trabajan sobre Swing.
 
-## Características
+## Estado
 
-- **Contenedor Flex**: Implementa el contenedor `FlexContainer` que organiza los componentes hijos en un diseño flexible.
-- **Alineación y Justificación**: Soporta propiedades de alineación y justificación similares a Flexbox.
-- **Dirección y Wrap**: Permite configurar la dirección del flujo y el ajuste de los elementos.
-- **Soporte para Orientaciones**: Soporta orientación horizontal y vertical.
+El repositorio contiene una biblioteca reutilizable y una aplicación demo independiente. La biblioteca compila para Java 8 o superior. El proyecto aún está en desarrollo; la publicación en Maven Central requiere completar la preparación de la cuenta y el primer release.
+
+## Módulos
+
+| Módulo | Propósito |
+| --- | --- |
+| `swingcss-library` | Componentes, configuraciones, propiedades y estrategias de layout que consumen las aplicaciones. |
+| `swingcss-demo` | Playground visual para probar las propiedades y observar su efecto. No se incluye dentro del JAR de la biblioteca. |
+
+## Funcionalidades
+
+- **Flexbox:** dirección, ajuste de línea, flujo combinado, justificación, alineación de elementos y alineación del contenido.
+- **Espacio de caja:** `padding` para el espacio interior del panel y `margin` para el espacio exterior de cada componente hijo.
+- **Esquinas y bordes:** radio, color y grosor de borde en los paneles compatibles.
+- **Controles con estilo:** paneles, botones, etiquetas e imágenes con opciones visuales personalizadas.
+- **Java 8:** la API de la biblioteca está dirigida a Java 8 y versiones posteriores.
+
+Estas propiedades son una implementación inspirada en CSS para Swing; no se debe asumir que cada detalle de su comportamiento coincide con un navegador o con la especificación CSS.
 
 ## Requisitos
 
-- **Java 8** o superior.
-- **Swing**: La biblioteca requiere la API Swing estándar de Java.
+- JDK 8 o superior.
+- Maven 3.6 o superior.
+- Entorno gráfico para ejecutar el playground.
 
-## Instalación
+## Compilar el proyecto
 
-Para instalar la biblioteca, sigue estos pasos:
+Desde la raíz del repositorio:
 
-1. **Descarga**: Clona o descarga el repositorio desde GitHub.
+```bash
+mvn clean package
+```
 
-    ```bash
-    git clone https://github.com/CarlosLobato79/FlexSwing.git
-    ```
+El comando compila los módulos y ejecuta las pruebas. Los artefactos se generan en `target/` dentro de cada módulo. El JAR reutilizable queda en:
 
-2. **Compilación**: Navega al directorio del proyecto y compílalo usando Maven.
+```text
+swingcss-library/target/swingcss-library-1.0-SNAPSHOT.jar
+```
 
-    ```bash
-    mvn clean install
-    ```
+Para ejecutar únicamente las pruebas de la biblioteca:
 
-3. **Incorporación**: Agrega el archivo JAR generado a tu proyecto Java. Si usas Maven, agrega la dependencia correspondiente al archivo `pom.xml`:
+```bash
+mvn -pl swingcss-library test
+```
 
-    ```xml
-    <dependency>
-        <groupId>com.example</groupId>
-        <artifactId>flexswing</artifactId>
-        <version>1.0.0</version>
-    </dependency>
-    ```
+## Ejecutar el playground
 
-## Uso
+Desde la raíz:
 
-Para usar `FlexContainer`, simplemente crea una instancia de esta clase en tu aplicación Swing y configúralo según tus necesidades. Consulta la documentación de la clase `FlexContainer` para obtener más detalles sobre las propiedades y métodos disponibles.
+```bash
+mvn install
+mvn -f swingcss-demo/pom.xml exec:java
+```
 
-## Contribución
+El playground permite cambiar `flex-flow`, `flex-direction`, `flex-wrap`, `justify-content`, `align-items`, `align-content`, `border-radius`, `padding` y `margin` para observarlos en una interfaz Swing.
 
-Si deseas contribuir al proyecto, sigue estos pasos:
+## Inicio rápido
 
-1. **Fork** el repositorio y crea una nueva rama para tu característica o corrección.
-2. **Desarrolla** tus cambios y escribe pruebas para asegurar que tu código funciona correctamente.
-3. **Envía** un Pull Request detallando tus cambios y cómo mejorarían la librería.
+Este ejemplo crea un panel de Flexbox con borde redondeado, espacio interior y tarjetas con margen. Se configura en el Event Dispatch Thread de Swing:
+
+```java
+import org.swingcss.config.flexbox.FlexConfig;
+import org.swingcss.config.margin.MarginConfig;
+import org.swingcss.config.padding.PaddingConfig;
+import org.swingcss.properties.flexbox.AlignItems;
+import org.swingcss.properties.flexbox.FlexFlow;
+import org.swingcss.properties.flexbox.JustifyContent;
+import org.swingcss.ui.containers.FlexJPanel;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+import java.awt.Color;
+import java.awt.Dimension;
+
+public class FlexSwingExample {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("FlexSwing example");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setSize(720, 420);
+
+            FlexConfig flex = new FlexConfig.Builder()
+                    .setFlow(FlexFlow.ROW_WRAP)
+                    .setJustifyContent(JustifyContent.SPACE_AROUND)
+                    .setAlignItems(AlignItems.CENTER)
+                    .build();
+
+            FlexJPanel content = new FlexJPanel(
+                    20, Color.DARK_GRAY, 2, flex, frame,
+                    new PaddingConfig(16, 16));
+            content.setBackground(new Color(245, 247, 250));
+            content.setBounds(20, 20, 660, 340);
+
+            JPanel card = new JPanel();
+            card.setBackground(new Color(210, 225, 245));
+            card.setPreferredSize(new Dimension(160, 90));
+            content.add(card, new MarginConfig(8));
+
+            frame.setLayout(null);
+            frame.add(content);
+            content.setConfig(frame);
+            frame.setVisible(true);
+        });
+    }
+}
+```
+
+`FlexConfig.Builder` permite establecer solo las propiedades necesarias. Las propiedades no configuradas quedan sin valor explícito para que el layout aplique su comportamiento predeterminado.
+
+### Configuraciones de espacio
+
+```java
+PaddingConfig symmetricPadding = new PaddingConfig(12, 20);
+PaddingConfig sidePadding = new PaddingConfig(12, 20, 24, 8);
+
+MarginConfig uniformMargin = new MarginConfig(8);
+MarginConfig sideMargin = new MarginConfig(8, 12, 8, 12);
+```
+
+- `PaddingConfig(vertical, horizontal)` asigna el primer valor arriba/abajo y el segundo izquierda/derecha. El constructor de cuatro argumentos recibe `top, left, right, bottom`.
+- `MarginConfig(top, right, bottom, left)` sigue el orden CSS. El constructor de un argumento aplica el mismo valor a los cuatro lados.
+- Los valores se expresan en píxeles.
+
+Al definir una propiedad a la vez que `flex-flow`, `flex-direction` y `flex-wrap` explícitos tienen prioridad sobre los valores equivalentes del preset `flex-flow`.
+
+## Propiedades Flexbox
+
+Las opciones disponibles se representan con enums en `org.swingcss.properties.flexbox`:
+
+| Propiedad | Enum | Valores |
+| --- | --- | --- |
+| Dirección | `FlexDirection` | `ROW`, `ROW_REVERSE`, `COLUMN`, `COLUMN_REVERSE` |
+| Ajuste de línea | `FlexWrap` | `NOWRAP`, `WRAP`, `WRAP_REVERSE` |
+| Flujo combinado | `FlexFlow` | Combinaciones de dirección y ajuste, por ejemplo `ROW_WRAP` o `COLUMN_REVERSE_NOWRAP` |
+| Justificación principal | `JustifyContent` | `FLEX_START`, `CENTER`, `FLEX_END`, `SPACE_BETWEEN`, `SPACE_AROUND`, `SPACE_EVENLY` |
+| Alineación de elementos | `AlignItems` | `FLEX_START`, `FLEX_END`, `CENTER`, `STRETCH`, `BASELINE` |
+| Alineación de líneas | `AlignContent` | `START`, `CENTER`, `END`, `STRETCH`, `BETWEEN`, `AROUND` |
+
+## Javadocs
+
+Genera el sitio HTML de referencia de la biblioteca con:
+
+```bash
+mvn -pl swingcss-library javadoc:javadoc
+```
+
+La salida queda en `swingcss-library/target/javadoc/apidocs/index.html`. Durante el empaquetado también se adjunta el JAR de Javadocs.
+
+## Integración continua
+
+GitHub Actions ejecuta las pruebas de `swingcss-library` en los PR de `dev` hacia `main`, usando Java 8. Para aceptar ese control como requisito de merge, activa la protección de `main` en GitHub y marca como obligatoria la verificación **Java 8 tests**.
+
+Las pruebas se ejecutan localmente desde la raíz con:
+
+```bash
+mvn test
+```
+
+## Releases de GitHub
+
+El tag es la fuente única de la versión. Al subir un tag con formato `vMAJOR.MINOR.PATCH` —por ejemplo, `v0.0.0`— cuyo commit ya esté contenido en `main`, el workflow usa `0.0.0` como versión Maven y crea el GitHub Release `v0.0.0` con los artefactos `swingcss-library-0.0.0*.jar`:
+
+1. verifica el formato del tag y que pertenezca a `main`;
+2. establece la versión Maven a partir del tag;
+3. ejecuta las pruebas y empaqueta la biblioteca;
+4. crea un GitHub Release con el JAR principal, el JAR de fuentes y el JAR de Javadocs.
+
+Después de integrar el código aprobado a `main`, se crea y se sube el tag así:
+
+```bash
+git checkout main
+git pull --ff-only
+git tag v0.0.0
+git push origin v0.0.0
+```
+
+El siguiente release usa otro tag, por ejemplo `v0.0.1` para una corrección o `v0.1.0` para una funcionalidad compatible. El workflow rechaza tags que no sigan el formato o cuyo commit no esté en `main`. Publica los artefactos en GitHub Releases; no los publica en Maven Central.
+
+## Landing page
+
+La landing pública del proyecto está en `site/` y se despliega a GitHub Pages cuando hay cambios en esa carpeta sobre `main`. Para habilitar el primer despliegue, abre **Settings → Pages** en el repositorio y selecciona **GitHub Actions** como origen. Luego integra estos archivos en `main` o inicia manualmente el workflow **Deploy project landing page** desde la pestaña Actions.
+
+Al publicarse, la URL del sitio de proyecto será `https://carloslobato79.github.io/SwingCssLib/`. GitHub Pages debe estar habilitado y el repositorio debe ser público para que la landing sea públicamente accesible.
+
+## Publicación en Maven Central
+
+El módulo `swingcss-library` incluye configuración para generar fuentes y Javadocs, firmar artefactos con GPG y enviar un bundle al Central Publisher Portal. El perfil `release` deja el deployment pendiente de validación y publicación manual.
+
+Antes de publicar:
+
+1. confirma que Sonatype Central autoriza el namespace `io.github.carloslobato79`;
+2. configura un token de usuario en `~/.m2/settings.xml`, asociado al servidor Maven `central`;
+3. instala y configura una clave GPG disponible para Maven en el entorno de publicación;
+4. revisa que la versión no termine en `-SNAPSHOT` y que los cambios estén etiquetados en Git.
+
+Con las credenciales configuradas y una versión de release en los POM, prepara y envía el bundle con:
+
+```bash
+mvn -Prelease clean deploy
+```
+
+Luego revisa el estado del deployment en Central Portal y publícalo desde allí. No se guardan tokens ni claves privadas en este repositorio.
 
 ## Licencia
 
-Este proyecto está licenciado bajo la Licencia MIT. Consulta el archivo [LICENSE](LICENSE) para obtener detalles completos.
+Este proyecto se distribuye bajo la licencia MIT. Consulta el archivo [LICENSE](LICENSE).
+
+## Repositorio
+
+[github.com/CarlosLobato79/SwingCssLib](https://github.com/CarlosLobato79/SwingCssLib)
