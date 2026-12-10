@@ -23,6 +23,7 @@ El repositorio contiene una biblioteca reutilizable y una aplicación demo indep
 - **Espacio de caja:** `padding` para el espacio interior del panel y `margin` para el espacio exterior de cada componente hijo.
 - **Esquinas y bordes:** radio, color y grosor de borde en los paneles compatibles.
 - **Controles con estilo:** botones, etiquetas, campos, selectores, checkbox, radio, toggle, spinner, slider, progreso, listas, tablas y pestañas.
+- **Diálogos:** `CssDialog` muestra mensajes y confirmaciones con controles SwingCSS, con opciones de información, advertencia, error y pregunta.
 - **Cuadrícula:** `CssGridLayout` distribuye componentes en celdas iguales con columnas y espacios configurables.
 - **Scroll y hover:** `CssScrollPane` usa barras redondeadas y `HoverEffect` conecta acciones simples al entrar o salir con el cursor.
 - **Java 8:** la API de la biblioteca está dirigida a Java 8 y versiones posteriores.
@@ -30,6 +31,26 @@ El repositorio contiene una biblioteca reutilizable y una aplicación demo indep
 Estas propiedades son una implementación inspirada en CSS para Swing; no se debe asumir que cada detalle de su comportamiento coincide con un navegador o con la especificación CSS.
 
 ## Requisitos
+
+Ejemplo de mensaje y confirmación:
+
+```java
+import org.swingcss.ui.dialogs.CssDialog;
+
+CssDialog.showMessageDialog(frame, "Cambios guardados.");
+
+int answer = CssDialog.showConfirmDialog(
+        frame,
+        "¿Quieres eliminar este elemento?",
+        "Confirmar eliminación",
+        CssDialog.YES_NO_OPTION);
+
+if (answer == CssDialog.YES_OPTION) {
+    // Realizar la eliminación
+}
+```
+
+`CssDialog` debe llamarse desde el hilo de eventos de Swing, por ejemplo desde el listener de un botón. Sus opciones y códigos de respuesta siguen las convenciones usuales de `JOptionPane`.
 
 - JDK 8 o superior.
 - Maven 3.6 o superior.
@@ -74,22 +95,20 @@ mvn -pl swingcss-demo exec:java -Dexec.args=--components
 
 ## Inicio rápido
 
-Este ejemplo crea un panel de Flexbox con borde redondeado, espacio interior y tarjetas con margen. Se configura en el Event Dispatch Thread de Swing:
+Este ejemplo declara una columna con un encabezado fijo y un cuerpo que ocupa el espacio disponible. Swing vuelve a calcular la distribución al redimensionar la ventana.
 
 ```java
 import org.swingcss.config.flexbox.FlexConfig;
-import org.swingcss.config.margin.MarginConfig;
+import org.swingcss.config.flexbox.FlexItem;
 import org.swingcss.config.padding.PaddingConfig;
 import org.swingcss.properties.flexbox.AlignItems;
-import org.swingcss.properties.flexbox.FlexFlow;
-import org.swingcss.properties.flexbox.JustifyContent;
+import org.swingcss.properties.flexbox.FlexDirection;
 import org.swingcss.ui.containers.FlexJPanel;
+import org.swingcss.ui.controls.CssLabel;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import java.awt.Color;
-import java.awt.Dimension;
 
 public class FlexSwingExample {
     public static void main(String[] args) {
@@ -99,48 +118,42 @@ public class FlexSwingExample {
             frame.setSize(720, 420);
 
             FlexConfig flex = new FlexConfig.Builder()
-                    .setFlow(FlexFlow.ROW_WRAP)
-                    .setJustifyContent(JustifyContent.SPACE_AROUND)
-                    .setAlignItems(AlignItems.CENTER)
+                    .setFlexDirection(FlexDirection.COLUMN)
+                    .setAlignItems(AlignItems.STRETCH)
+                    .setGap(12)
                     .build();
 
             FlexJPanel content = new FlexJPanel(
-                    20, Color.DARK_GRAY, 2, flex, frame,
+                    20, Color.DARK_GRAY, 2, flex, null,
                     new PaddingConfig(16, 16));
             content.setBackground(new Color(245, 247, 250));
-            content.setBounds(20, 20, 660, 340);
-
-            JPanel card = new JPanel();
-            card.setBackground(new Color(210, 225, 245));
-            card.setPreferredSize(new Dimension(160, 90));
-            content.add(card, new MarginConfig(8));
-
-            frame.setLayout(null);
-            frame.add(content);
-            content.setConfig(frame);
+            content.add(new CssLabel("Encabezado"), FlexItem.fixed(48));
+            content.add(new CssLabel("Contenido"), FlexItem.fill());
+            frame.setContentPane(content);
             frame.setVisible(true);
         });
     }
 }
 ```
 
-`FlexConfig.Builder` permite establecer solo las propiedades necesarias. Las propiedades no configuradas quedan sin valor explícito para que el layout aplique su comportamiento predeterminado.
+`add(componente)` conserva el tamaño preferido en el eje principal. `FlexItem.fixed` reserva un tamaño, `fill` reparte el espacio restante y `sized` permite declarar base, pesos de crecimiento y reducción, y límites. Con `FlexWrap.WRAP` o `WRAP_REVERSE`, el motor forma líneas según el espacio disponible, reparte el espacio dentro de cada línea y aplica `AlignContent` en el eje transversal. El tamaño preferido para `pack()` se calcula con una sola línea, y el tamaño real del panel determina el ajuste posterior.
+
+El playground Flexbox usa los constructores y tamaños preferidos. Para migrar un panel antiguo, cambia las dimensiones de cada hijo de `setBounds` a su tamaño preferido o a una regla `FlexItem`, agrega el panel a un contenedor que le asigne espacio y retira la llamada a `setConfig(JFrame)`. Ese método sigue disponible para los ejemplos históricos que dependen del motor anterior.
 
 ### Cuadrícula, scrollbars y hover
 
-`CssGridLayout` reparte los hijos visibles en columnas de igual tamaño. Se puede asignar directamente a un `FlexJPanel` cuando esa pantalla necesita grid:
+`CssGridLayout` reparte los hijos visibles en columnas de igual tamaño. Para un catálogo adaptable, `CssGridPanel` reduce la cantidad de columnas según el ancho disponible y calcula la altura que necesita el scroll:
 
 ```java
-import org.swingcss.layout.grid.CssGridLayout;
+import org.swingcss.ui.containers.CssGridPanel;
 import org.swingcss.ui.controls.CssScrollPane;
 import org.swingcss.ui.effects.HoverEffect;
 
-FlexJPanel catalog = new FlexJPanel(new FlexConfig.Builder().build(), frame);
-catalog.setLayout(new CssGridLayout(4, 12, 12)); // 4 columnas, 12 px entre celdas
+CssGridPanel catalog = new CssGridPanel(4, 146, 12, 12);
 catalog.add(productCard1);
 catalog.add(productCard2);
 
-CssScrollPane scroll = new CssScrollPane(catalog);
+CssScrollPane scroll = CssScrollPane.vertical(catalog);
 scroll.setScrollBarColors(new Color(0, 0, 0, 0), new Color(145, 153, 160), new Color(0, 165, 104));
 
 HoverEffect.onHover(productCard1,
@@ -200,6 +213,13 @@ mvn test
 ```
 
 ## Releases de GitHub
+
+Cambios preparados para la próxima versión:
+
+- Layout automático en `FlexJPanel`, con ajuste de líneas y reglas de tamaño por hijo mediante `FlexItem`.
+- Cuadrículas adaptables con `CssGridPanel` y desplazamiento vertical mediante `CssScrollPane.vertical`.
+- Renderizador de `CssComboBox` compatible con Java 8 y Java 21.
+- El playground de Flexbox usa la API declarativa. Los ejemplos históricos aún pueden usar `setConfig(JFrame)`.
 
 El tag es la fuente única de la versión. Al subir un tag con formato `vMAJOR.MINOR.PATCH` —por ejemplo, `v0.0.0`— cuyo commit ya esté contenido en `main`, el workflow usa `0.0.0` como versión Maven y crea el GitHub Release `v0.0.0` con los artefactos `swingcss-library-0.0.0*.jar`:
 

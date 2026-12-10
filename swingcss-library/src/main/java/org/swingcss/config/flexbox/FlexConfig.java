@@ -32,6 +32,7 @@ public class FlexConfig {
     private AlignItems alignItems = null;
     private FlexFlow flow = null;
     private FlexWrap wrap = null;
+    private int gap = 0;
 
     // Constructor privado para que solo pueda ser instanciado desde el Builder
     private FlexConfig() {
@@ -134,6 +135,11 @@ public class FlexConfig {
             this.flow == null || this.wrap == null;
     }
 
+    /** Returns the gap, in pixels, between adjacent flex items. */
+    public int getGap() {
+        return gap;
+    }
+
     @Override
     public String toString() {
         return "FlexConfig{" +
@@ -155,6 +161,7 @@ public class FlexConfig {
         private AlignItems alignItems;
         private FlexFlow flow;
         private FlexWrap wrap;
+        private int gap;
 
         /** Creates an empty builder. */
         public Builder() {
@@ -220,6 +227,13 @@ public class FlexConfig {
             return this;
         }
 
+        /** Sets the gap, in pixels, between adjacent flex items. */
+        public Builder setGap(int gap) {
+            if (gap < 0) throw new IllegalArgumentException("gap must be zero or positive");
+            this.gap = gap;
+            return this;
+        }
+
         /** Builds the configuration from the properties supplied so far. */
         /**
          * Builds the configuration from the properties supplied so far.
@@ -233,6 +247,7 @@ public class FlexConfig {
             config.alignItems = this.alignItems;
             config.flow = this.flow;
             config.wrap = this.wrap;
+            config.gap = this.gap;
             return config;
         }
     }

@@ -41,7 +41,8 @@ public class CssScrollBar extends JScrollBar {
                 if (trackColor == null || trackColor.getAlpha() == 0) return;
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setColor(trackColor);
-                g2.fillRoundRect(bounds.x, bounds.y, bounds.width, bounds.height, bounds.width, bounds.height);
+                int radius = Math.min(bounds.width, bounds.height);
+                g2.fillRoundRect(bounds.x, bounds.y, bounds.width, bounds.height, radius, radius);
                 g2.dispose();
             }
             @Override protected void paintThumb(Graphics g, javax.swing.JComponent c, Rectangle bounds) {

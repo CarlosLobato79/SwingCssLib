@@ -127,7 +127,7 @@ public class FlexboxShowcase extends JFrame {
         int paddingValue = (Integer) padding.getValue();
         FlexJPanel flexPanel = new FlexJPanel(
                 (Integer) borderRadius.getValue(), new Color(105, 165, 210), 2,
-                builder.build(), this,
+                builder.build(), null,
                 new PaddingConfig(paddingValue, paddingValue, paddingValue, paddingValue));
         flexPanel.setBackground(new Color(31, 34, 43));
         for (int i = 0; i < 8; i++) {
@@ -137,8 +137,6 @@ public class FlexboxShowcase extends JFrame {
         preview.removeAll();
         preview.add(flexPanel, BorderLayout.CENTER);
         preview.revalidate();
-        preview.doLayout();
-        flexPanel.setConfig(this);
         preview.repaint();
     }
 
@@ -152,7 +150,6 @@ public class FlexboxShowcase extends JFrame {
         }};
         card.setBackground(colors[index % colors.length]);
         card.setPreferredSize(new Dimension(150 + (index % 3) * 22, 76 + (index % 3) * 18));
-        card.setBounds(0, 0, card.getPreferredSize().width, card.getPreferredSize().height);
         JLabel label = new JLabel("Item " + (index + 1));
         label.setForeground(Color.WHITE);
         label.setFont(label.getFont().deriveFont(Font.BOLD, 16f));

@@ -43,10 +43,15 @@ public final class CssGridLayout implements LayoutManager2 {
         return new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE);
     }
 
-    @Override public Dimension preferredLayoutSize(Container parent) { return sizeFor(parent, false); }
-    @Override public Dimension minimumLayoutSize(Container parent) { return sizeFor(parent, true); }
+    @Override public Dimension preferredLayoutSize(Container parent) { return sizeFor(parent, false, columns); }
+    @Override public Dimension minimumLayoutSize(Container parent) { return sizeFor(parent, true, columns); }
 
-    private Dimension sizeFor(Container parent, boolean minimum) {
+    /** Returns the preferred height for a grid limited to the supplied number of columns. */
+    public Dimension preferredLayoutSize(Container parent, int activeColumns) {
+        return sizeFor(parent, false, activeColumns);
+    }
+
+    private Dimension sizeFor(Container parent, boolean minimum, int columns) {
         synchronized (parent.getTreeLock()) {
             Insets insets = parent.getInsets();
             int count = visibleCount(parent);
@@ -68,6 +73,11 @@ public final class CssGridLayout implements LayoutManager2 {
     }
 
     @Override public void layoutContainer(Container parent) {
+        layoutContainer(parent, columns);
+    }
+
+    /** Lays out the grid using the column count selected by its container. */
+    public void layoutContainer(Container parent, int columns) {
         synchronized (parent.getTreeLock()) {
             Insets insets = parent.getInsets();
             int availableWidth = Math.max(0, parent.getWidth() - insets.left - insets.right);

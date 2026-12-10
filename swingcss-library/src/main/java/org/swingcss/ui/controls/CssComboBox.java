@@ -9,10 +9,9 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JList;
 import javax.swing.JLabel;
-import javax.swing.ListCellRenderer;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.border.EmptyBorder;
 import javax.swing.plaf.basic.BasicComboBoxUI;
-import javax.swing.plaf.basic.BasicComboBoxRenderer;
 import java.awt.Graphics;
 import java.awt.Insets;
 import java.awt.Color;
@@ -58,7 +57,6 @@ public class CssComboBox<E> extends JComboBox<E> {
 
     private void initialize(ComponentStyle style) {
         setOpaque(false);
-        setRenderer(new SwingCssRenderer());
         setStyle(style);
     }
 
@@ -82,7 +80,7 @@ public class CssComboBox<E> extends JComboBox<E> {
      * Renders both the selected value and popup options with the same SwingCSS
      * colors and spacing, instead of the platform look and feel's native list.
      */
-    private final class SwingCssRenderer extends BasicComboBoxRenderer implements ListCellRenderer<Object> {
+    private final class SwingCssRenderer extends DefaultListCellRenderer {
         @Override
         public Component getListCellRendererComponent(JList<?> list, Object value, int index,
                                                        boolean isSelected, boolean cellHasFocus) {

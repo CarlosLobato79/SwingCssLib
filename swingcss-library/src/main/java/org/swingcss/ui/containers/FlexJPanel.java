@@ -6,6 +6,7 @@ import org.swingcss.flexbox.ParentContainerGenerator;
 import org.swingcss.interfaces.SetConfigFlex;
 import org.swingcss.config.padding.PaddingConfig;
 import org.swingcss.config.margin.MarginConfig;
+import org.swingcss.layout.flexbox.FlexLayout;
 
 import javax.swing.*;
 import java.awt.*;
@@ -20,10 +21,47 @@ import javax.swing.border.EmptyBorder;
  * Use {@link #add(Component, MarginConfig)} to add a child with external
  * margin; the margin wrapper participates in the Flexbox layout.</p>
  *
- * <p>Call {@link #setConfig(JFrame)} after adding children and placing this
- * panel in its parent so its dimensions are available to the layout engine.</p>
+ * <p>The constructor installs the layout manager. The older
+ * {@link #setConfig(JFrame)} method selects the legacy layout engine.</p>
  */
-public class FlexJPanel extends BordererJPanel implements SetConfigFlex {
+public class FlexJPanel extends BordererJPanel implements SetConfigFlex, Scrollable {
+    private boolean tracksViewportWidth;
+    private boolean tracksViewportHeight;
+    private int scrollUnitIncrement = 20;
+
+    /** Creates a flex panel that lays out its children through Swing validation. */
+    public FlexJPanel(FlexConfig config) {
+        this(config, null);
+    }
+
+    /** Fits this panel to the viewport width while keeping its content height. */
+    public void setTracksViewportWidth(boolean tracksViewportWidth) {
+        this.tracksViewportWidth = tracksViewportWidth;
+        revalidate();
+    }
+
+    /** Fits this panel to the viewport height while keeping its content width. */
+    public void setTracksViewportHeight(boolean tracksViewportHeight) {
+        this.tracksViewportHeight = tracksViewportHeight;
+        revalidate();
+    }
+
+    /** Sets the default wheel movement in pixels for this scrollable panel. */
+    public void setScrollUnitIncrement(int pixels) {
+        if (pixels < 1) throw new IllegalArgumentException("Scroll increment must be positive");
+        this.scrollUnitIncrement = pixels;
+    }
+
+    @Override public boolean getScrollableTracksViewportWidth() { return tracksViewportWidth; }
+    @Override public boolean getScrollableTracksViewportHeight() { return tracksViewportHeight; }
+    @Override public Dimension getPreferredScrollableViewportSize() { return getPreferredSize(); }
+    @Override public int getScrollableUnitIncrement(Rectangle visible, int orientation, int direction) {
+        return scrollUnitIncrement;
+    }
+    @Override public int getScrollableBlockIncrement(Rectangle visible, int orientation, int direction) {
+        int extent = orientation == SwingConstants.VERTICAL ? visible.height : visible.width;
+        return Math.max(1, extent - getScrollableUnitIncrement(visible, orientation, direction));
+    }
     private static final int GRID_SPACING = 10; // Espaciado de la cuadrícula
     private final FlexConfig flexConfig;
     private final PaddingConfig paddingConfig;
@@ -39,6 +77,7 @@ public class FlexJPanel extends BordererJPanel implements SetConfigFlex {
         this.flexConfig = flexConfig;
         this.parentJFrame = parentJframe;
         this.paddingConfig = new PaddingConfig(0, 0);
+        setLayout(new FlexLayout(flexConfig, this.paddingConfig));
 
     }
 
@@ -48,6 +87,7 @@ public class FlexJPanel extends BordererJPanel implements SetConfigFlex {
         this.flexConfig = flexConfig;
         this.parentJFrame = parentJframe;
         this.paddingConfig = paddingConfig;
+        setLayout(new FlexLayout(flexConfig, this.paddingConfig));
     }
 
     /**
@@ -67,6 +107,7 @@ public class FlexJPanel extends BordererJPanel implements SetConfigFlex {
         this.borderWidth = borderWidth;
         this.borderRadius = borderRadius;
         this.paddingConfig = new PaddingConfig(borderWidth, borderWidth);
+        setLayout(new FlexLayout(flexConfig, this.paddingConfig));
     }
 
     /** Creates a flex panel with rounded border and explicit padding. */
@@ -77,6 +118,7 @@ public class FlexJPanel extends BordererJPanel implements SetConfigFlex {
         this.borderWidth = borderWidth;
         this.borderRadius = borderRadius;
         this.paddingConfig = paddingConfig;
+        setLayout(new FlexLayout(flexConfig, this.paddingConfig));
     }
 
     /**
