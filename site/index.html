@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="SwingCSS: componentes Swing con estilos y layouts inspirados en CSS, configurados directamente desde Java.">
+  <title>SwingCSS — estilos y layouts para Java Swing</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="SwingCSS, inicio"><span class="brand-mark">S</span><span>Swing<span class="accent">CSS</span></span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#funcionalidades">Componentes</a>
+      <a href="#comparacion">Comparación</a>
+      <a href="#instalacion">Instalación</a>
+      <a href="documentation.html">Documentación</a>
+    </nav>
+    <a class="nav-link" href="https://github.com/CarlosLobato79/SwingCssLib" target="_blank" rel="noreferrer">Ver en GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> Biblioteca open source para Java</div>
+        <h1>Estilos más simples.<br><span class="gradient-text">Swing sigue siendo Swing.</span></h1>
+        <p class="hero-description">Personaliza la apariencia de los componentes Swing y organiza tus pantallas con layouts inspirados en CSS. Conserva los modelos y eventos de Java; configura el estilo desde tu código.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#instalacion">Comienza a usarlo <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="https://github.com/CarlosLobato79/SwingCssLib" target="_blank" rel="noreferrer">Explorar el código <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta"><span>Java 8+</span><i></i><span>Swing</span><i></i><span>Licencia MIT</span></div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/swingcss-cover.svg" alt="Vista de SwingCSS con campos, controles, tarjetas y componentes organizados en una interfaz Java">
+        <div class="art-glow"></div>
+      </div>
+    </section>
+
+    <section class="principle wrap" aria-label="Descripción del proyecto">
+      <p>La comodidad de los estilos CSS, <strong>con los componentes nativos de Swing.</strong></p>
+      <span class="code-chip">estilos desde Java · sin archivos .css</span>
+    </section>
+
+    <section class="section wrap" id="funcionalidades">
+      <div class="section-heading">
+        <div class="eyebrow">UNA CAPA DE ESTILO PARA SWING</div>
+        <h2>Personaliza los controles.<br>Ordena la pantalla.</h2>
+        <p>SwingCSS cambia la apariencia y el layout; Swing conserva la interacción y el comportamiento de sus componentes.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-large">
+          <div class="feature-icon icon-flex" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <h3>Flexbox para Swing</h3>
+          <p>Organiza componentes en filas o columnas, permite que se ajusten y controla la alineación y distribución del espacio.</p>
+          <div class="property-list"><span>flex-direction</span><span>flex-wrap</span><span>justify-content</span><span>align-items</span></div>
+          <div class="mini-layout" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-radius" aria-hidden="true">◜</div>
+          <h3>Bordes redondeados</h3>
+          <p>Personaliza radio, color y grosor del borde en paneles compatibles.</p>
+          <div class="radius-demo" aria-hidden="true"></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-space" aria-hidden="true">↔</div>
+          <h3>Padding y margin</h3>
+          <p>Define el espacio interior del contenedor y la separación exterior de cada componente.</p>
+          <div class="space-demo" aria-hidden="true"><span></span><b></b><span></span></div>
+        </article>
+      </div>
+      <div class="toolkit-band">
+        <div><h3>Controles Swing con estilo</h3><p>Botones, campos, selectores, checkbox, radio, listas, tablas, pestañas, sliders y más.</p></div>
+        <div class="toolkit-chips" aria-label="Componentes disponibles"><span>CssButton</span><span>CssTextField</span><span>CssComboBox</span><span>CssCheckBox</span><span>CssTable</span><span>CssScrollPane</span></div>
+        <div><h3>Grid, scroll y hover</h3><p>Combina <code>CssGridLayout</code>, barras de scroll estilizadas y acciones sencillas al pasar el cursor.</p></div>
+      </div>
+      <p class="note"><span aria-hidden="true">i</span> SwingCSS se inspira en CSS; no interpreta archivos `.css` ni sustituye el modelo de componentes de Swing.</p>
+      <a class="text-link" href="documentation.html">Consulta los componentes, constructores y ejemplos de uso <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="code-section" id="ejemplo">
+      <div class="wrap code-layout">
+        <div class="code-copy">
+          <div class="eyebrow">LAYOUT INSPIRADO EN FLEXBOX</div>
+          <h2>Declara las reglas.<br>Deja que el layout<br>acomode las tarjetas.</h2>
+          <p>Configura dirección, ajuste de línea y alineación desde Java. El panel usa las reglas de SwingCSS para distribuir sus componentes.</p>
+          <a class="text-link" href="https://github.com/CarlosLobato79/SwingCssLib#inicio-rápido" target="_blank" rel="noreferrer">Ver guía de uso completa <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="code-window" aria-label="Ejemplo de código Java para configurar Flexbox">
+          <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>FlexConfig.java</span><span class="java-label">JAVA</span></div>
+          <pre><code><span class="line"><em>1</em> <b>FlexConfig</b> layout = <b>new</b> FlexConfig.Builder()</span>
+<span class="line"><em>2</em>     .setFlow(FlexFlow.<strong>ROW_WRAP</strong>)</span>
+<span class="line"><em>3</em>     .setJustifyContent(</span>
+<span class="line"><em>4</em>         JustifyContent.<strong>SPACE_AROUND</strong>)</span>
+<span class="line"><em>5</em>     .setAlignItems(AlignItems.<strong>CENTER</strong>)</span>
+<span class="line"><em>6</em>     .build();</span>
+<span class="line blank"><em>7</em></span>
+<span class="line"><em>8</em> FlexJPanel panel = <b>new</b> FlexJPanel(</span>
+<span class="line"><em>9</em>     20, Color.DARK_GRAY, 2, layout, frame,</span>
+<span class="line"><em>10</em>     <b>new</b> PaddingConfig(16, 16));</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="comparison-section" id="comparacion">
+      <div class="wrap">
+        <div class="comparison-heading">
+          <div class="eyebrow">EL MISMO CONTROL, MENOS CÓDIGO DE ESTILO</div>
+          <h2>De pintar cada estado<br>a declarar el estilo.</h2>
+          <p>Ejemplo: un botón con padding, esquinas redondeadas, color y hover. SwingCSS reutiliza el dibujo del control para que declares esos valores desde Java.</p>
+        </div>
+        <div class="comparison-grid">
+          <article class="comparison-card">
+            <div class="comparison-card-heading"><span class="comparison-dot swing-dot"></span><h3>Swing estándar</h3><span class="code-label">JAVA</span></div>
+            <p>En Swing estándar, el botón redondeado y su estado hover requieren una subclase que pinte esos estados.</p>
+            <pre><code><span class="code-muted">// JButton personalizado: dibujo y estado hover</span>
+class RoundedButton extends JButton {
+    private final Color green = new Color(0, 165, 104);
+
+    RoundedButton(String text) {
+        super(text);
+        setMargin(new Insets(11, 20, 11, 20));
+        setForeground(Color.WHITE);
+        setContentAreaFilled(false);
+        setBorderPainted(false);
+        setFocusPainted(false);
+        setOpaque(false);
+        setRolloverEnabled(true);
+    }
+
+    @Override protected void paintComponent(Graphics g) {
+        Graphics2D g2 = (Graphics2D) g.create();
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setColor(getModel().isRollover()
+                ? new Color(0, 143, 90) : green);
+        g2.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
+        g2.dispose();
+        super.paintComponent(g);
+    }
+}
+
+JButton pay = new RoundedButton("Pagar");</code></pre>
+          </article>
+          <article class="comparison-card comparison-card-css">
+            <div class="comparison-card-heading"><span class="comparison-dot css-dot"></span><h3>Con SwingCSS</h3><span class="code-label">JAVA</span></div>
+            <p>SwingCSS dibuja el control; declaras el padding, el radio, los colores y el hover.</p>
+            <pre><code><span class="code-muted">// El mismo estilo, declarado con SwingCSS</span>
+Color green = new Color(0, 165, 104);
+ComponentStyle buttonStyle = ComponentStyle.builder()
+    .padding(new PaddingConfig(11, 20))
+    .borderRadius(20)
+    .background(green)
+    .foreground(Color.WHITE)
+    .hover(new Color(0, 143, 90), Color.WHITE)
+    .build();
+
+CssButton pay = new CssButton("Pagar", buttonStyle);</code></pre>
+          </article>
+        </div>
+        <p class="comparison-footnote">El modelo, los eventos y la interacción siguen en Swing. SwingCSS aporta el estilo y el layout; la lógica de la aplicación sigue siendo tuya.</p>
+      </div>
+    </section>
+
+    <section class="section install-section wrap" id="instalacion">
+      <div class="install-heading">
+        <div class="eyebrow">EMPIEZA EN TU PROYECTO</div>
+        <h2>Compila. Prueba.<br>Construye con SwingCSS.</h2>
+        <p>Clona el repositorio y abre el playground de componentes para probar controles, grid, scroll y hover.</p>
+      </div>
+      <div class="install-cards">
+        <article class="install-card"><span class="step-number">01</span><h3>Clona el proyecto</h3><div class="terminal"><span>$</span> git clone https://github.com/CarlosLobato79/SwingCssLib.git</div></article>
+        <article class="install-card"><span class="step-number">02</span><h3>Compila y abre los componentes</h3><div class="terminal terminal-stack"><span>$</span> mvn install<br><span>$</span> mvn -f swingcss-demo/pom.xml exec:java -Dexec.args=--components</div></article>
+      </div>
+      <div class="maven-callout"><div><strong>¿Buscas la dependencia Maven?</strong><p>El proyecto todavía no tiene una versión publicada en Maven Central. La instalación estará disponible cuando se complete el primer release.</p></div><a href="https://github.com/CarlosLobato79/SwingCssLib/releases" target="_blank" rel="noreferrer">Ver releases <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="open-source">
+      <div class="wrap open-source-inner">
+        <div><div class="eyebrow">PROYECTO ABIERTO</div><h2>Hecho para aprender,<br>experimentar y construir.</h2><p>SwingCSS está disponible bajo licencia MIT. Explora el código, ejecuta la demo y aporta mejoras.</p></div>
+        <div class="open-actions"><a class="button button-primary" href="https://github.com/CarlosLobato79/SwingCssLib" target="_blank" rel="noreferrer">Visitar el repositorio <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/CarlosLobato79/SwingCssLib/blob/main/README.md" target="_blank" rel="noreferrer">Leer documentación</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap"><a class="brand" href="#inicio"><span class="brand-mark">S</span><span>Swing<span class="accent">CSS</span></span></a><span>Estilos y layouts para Java Swing.</span><a href="https://github.com/CarlosLobato79/SwingCssLib/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a><span>© 2026 Carlos Lobato</span></footer>
+</body>
+</html>

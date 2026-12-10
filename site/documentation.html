@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Referencia de componentes, constructores, estilos y layouts de SwingCSS para Java Swing.">
+  <meta name="theme-color" content="#080b14">
+  <title>Documentación | SwingCSS</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="docs-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SwingCSS, inicio"><span class="brand-mark">S</span><span>Swing<span class="accent">CSS</span></span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html#funcionalidades">Componentes</a>
+      <a href="index.html#comparacion">Comparación</a>
+      <a href="#controles">Referencia API</a>
+    </nav>
+    <a class="nav-link" href="https://github.com/CarlosLobato79/SwingCssLib" target="_blank" rel="noreferrer">Ver en GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="docs-wrap">
+    <section class="docs-hero">
+      <div class="eyebrow"><span class="status-dot"></span> GUÍA Y REFERENCIA DE API</div>
+      <h1>Documentación<br><span class="gradient-text">de SwingCSS.</span></h1>
+      <p>Consulta cómo crear cada control, los constructores disponibles y las opciones de estilo y layout. SwingCSS conserva los componentes y eventos de Swing; su API configura el aspecto desde Java.</p>
+      <div class="docs-tags"><span>Java 8+</span><span>Paquete org.swingcss</span><span>Sin archivos CSS</span></div>
+    </section>
+
+    <section class="docs-start" id="inicio">
+      <div class="docs-section-heading"><div class="eyebrow">PRIMEROS PASOS</div><h2>Instala e importa</h2></div>
+      <p>La versión de desarrollo todavía no está publicada en Maven Central. Desde la raíz del repositorio, instala el artefacto en tu Maven local:</p>
+      <pre><code>mvn install</code></pre>
+      <p>Después agrega esta dependencia al <code>pom.xml</code> de tu aplicación:</p>
+      <pre><code>&lt;dependency&gt;
+    &lt;groupId&gt;io.github.carloslobato79&lt;/groupId&gt;
+    &lt;artifactId&gt;swingcss-library&lt;/artifactId&gt;
+    &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+      <p>Imports de ejemplo para configurar y crear un botón:</p>
+      <pre><code>import java.awt.Color;
+import org.swingcss.config.padding.PaddingConfig;
+import org.swingcss.style.ComponentStyle;
+import org.swingcss.ui.controls.CssButton;</code></pre>
+      <p>Los ejemplos de esta página omiten imports de Java y SwingCSS para hacerlos más cortos. Las clases están en <code>org.swingcss.ui.controls</code>, <code>org.swingcss.ui.containers</code>, <code>org.swingcss.ui.effects</code>, <code>org.swingcss.style</code>, <code>org.swingcss.config.*</code>, <code>org.swingcss.layout.*</code>, <code>org.swingcss.flexbox</code> y <code>org.swingcss.properties.flexbox</code>.</p>
+    </section>
+
+    <section class="docs-section" id="estilos">
+      <div class="docs-section-heading"><div class="eyebrow">ESTILO REUTILIZABLE</div><h2>ComponentStyle</h2></div>
+      <p>Crea un estilo inmutable y compártelo entre controles. Los controles compatibles también tienen constructores que reciben el estilo y métodos <code>setStyle</code>, <code>getStyle</code> y, según el componente, métodos abreviados como <code>setPadding</code> o <code>setBorderRadius</code>.</p>
+      <pre><code>Color green = new Color(0, 165, 104);
+ComponentStyle controlStyle = ComponentStyle.builder()
+    .padding(new PaddingConfig(10, 14))
+    .borderRadius(10)
+    .border(new Color(205, 210, 215), 1)
+    .background(Color.WHITE)
+    .foreground(new Color(43, 47, 50))
+    .hover(new Color(0, 143, 90), Color.WHITE)
+    .pressedBackground(new Color(0, 120, 78))
+    .disabled(new Color(239, 241, 243), new Color(145, 150, 155))
+    .focusBorderColor(green)
+    .build();</code></pre>
+      <div class="docs-facts">
+        <div><strong>Espaciado</strong><code>padding(PaddingConfig)</code>, <code>padding(Insets)</code>, <code>padding(top, right, bottom, left)</code> o <code>padding(vertical, horizontal)</code>.</div>
+        <div><strong>Borde</strong><code>borderRadius(int)</code>, <code>border(Color, int)</code> o <code>border(BorderConfig)</code>.</div>
+        <div><strong>Estados</strong><code>hover(background, foreground)</code>, <code>pressedBackground(Color)</code>, <code>disabled(background, foreground)</code> y <code>focusBorderColor(Color)</code>.</div>
+      </div>
+      <p class="docs-note">El estilo visual no agrega lógica de negocio. El listener, modelo, selección y acciones siguen siendo los de Swing.</p>
+    </section>
+
+    <div class="docs-layout">
+      <aside class="docs-sidebar" aria-label="Navegar la documentación">
+        <div class="docs-sidebar-title">EN ESTA GUÍA</div>
+        <a class="docs-sidebar-overview" href="#inicio">Primeros pasos</a>
+        <a class="docs-sidebar-overview" href="#estilos">Estilo compartido</a>
+        <a class="docs-sidebar-overview" href="#visual-demo">Laboratorio visual</a>
+        <div class="docs-sidebar-group">CONTROLES</div>
+        <a href="#css-button">CssButton</a><a href="#css-toggle">CssToggleButton</a>
+        <a href="#css-label">CssLabel</a><a href="#css-checkbox">CssCheckBox</a>
+        <a href="#css-radio">CssRadioButton</a><a href="#css-text-field">CssTextField</a>
+        <a href="#css-password">CssPasswordField</a><a href="#css-text-area">CssTextArea</a>
+        <a href="#css-combo">CssComboBox</a><a href="#css-spinner">CssSpinner</a>
+        <a href="#css-slider">CssSlider</a><a href="#css-progress">CssProgressBar</a>
+        <a href="#css-list">CssList</a><a href="#css-table">CssTable</a>
+        <a href="#css-tabs">CssTabbedPane</a><a href="#css-scroll-pane">CssScrollPane</a>
+        <a href="#css-scrollbar">CssScrollBar</a>
+        <div class="docs-sidebar-group">CONTENEDORES</div>
+        <a href="#flex-jpanel">FlexJPanel</a><a href="#css-grid">CssGridLayout</a>
+        <a href="#border-panel">BordererJPanel</a><a href="#scroll-flex-panel">ScrollFlexJJPanel</a>
+        <a href="#box-container">BoxContainer</a>
+        <div class="docs-sidebar-group">MÁS API</div>
+        <a href="#configuracion">Configuración y enums</a><a href="#interacciones">HoverEffect</a>
+        <div class="docs-sidebar-group">BORDE</div>
+        <a href="#border-button">BordererButton</a><a href="#border-label">BordererLabel</a><a href="#border-image">BorderImage</a>
+      </aside>
+      <div class="docs-content">
+    <section class="docs-section visual-demo-section" id="visual-demo">
+      <div class="docs-section-heading"><div class="eyebrow">PRUÉBALO AQUÍ</div><h2>Laboratorio visual</h2><p>Interactúa con muestras web inspiradas en los estilos de SwingCSS. Pasa el cursor, escribe, cambia opciones y agrega productos para ver los estados.</p></div>
+      <p class="visual-demo-caption">Estas muestras ilustran el aspecto y la interacción; la demo Java sigue siendo la referencia del comportamiento en Swing.</p>
+      <div class="visual-demo-grid">
+        <article class="visual-card visual-buttons">
+          <div class="visual-card-head"><div><span class="visual-kicker">ACCIONES</span><h3>Botones y hover</h3></div><a href="#css-button">CssButton ↗</a></div>
+          <p>El hover cambia el tono; el estado activo conserva el aspecto de un botón presionado.</p>
+          <div class="visual-button-row"><button class="demo-primary">Pagar venta</button><button class="demo-secondary">Guardar borrador</button><button class="demo-disabled" disabled>Deshabilitado</button></div>
+        </article>
+        <article class="visual-card visual-form">
+          <div class="visual-card-head"><div><span class="visual-kicker">ENTRADA</span><h3>Campos y selector</h3></div><a href="#css-text-field">CssTextField ↗</a></div>
+          <label class="demo-label" for="demo-search">Buscar producto</label>
+          <input class="demo-input" id="demo-search" type="text" placeholder="Escribe para filtrar la cuadrícula" autocomplete="off">
+          <label class="demo-label" for="demo-category">Categoría</label>
+          <select class="demo-select" id="demo-category"><option value="all">Todas las categorías</option><option value="bebidas">Bebidas</option><option value="comidas">Comidas</option><option value="postres">Postres</option></select>
+          <div class="demo-choice-row"><label><input type="checkbox" id="demo-notifications"> Recibir notificaciones</label><label><input type="radio" name="demo-frequency" checked> Diario</label><label><input type="radio" name="demo-frequency"> Semanal</label></div>
+          <p class="demo-feedback" id="demo-input-feedback" aria-live="polite">El placeholder desaparece al escribir, como pista del campo vacío.</p>
+        </article>
+        <article class="visual-card visual-states">
+          <div class="visual-card-head"><div><span class="visual-kicker">ESTADOS</span><h3>Toggle, slider y progreso</h3></div><a href="#css-toggle">Controles ↗</a></div>
+          <button class="demo-toggle is-active" type="button" aria-pressed="true" data-demo-toggle><span class="demo-toggle-dot"></span><span data-toggle-label>Modo activo</span></button>
+          <label class="demo-label demo-range-label" for="demo-range"><span>Volumen</span><output id="demo-range-value">68</output></label>
+          <input class="demo-range" id="demo-range" type="range" min="0" max="100" value="68">
+          <div class="demo-progress-head"><span>Progreso de carga</span><button type="button" id="demo-progress-next">Avanzar</button></div>
+          <div class="demo-progress" role="progressbar" aria-label="Progreso de carga" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"><span id="demo-progress-fill" style="width:42%"></span></div>
+          <p class="demo-feedback" id="demo-progress-value" aria-live="polite">42 % completado</p>
+        </article>
+        <article class="visual-card visual-tabs-card">
+          <div class="visual-card-head"><div><span class="visual-kicker">NAVEGACIÓN</span><h3>Pestañas</h3></div><a href="#css-tabs">CssTabbedPane ↗</a></div>
+          <div class="demo-tabs" role="tablist" aria-label="Ejemplo de pestañas">
+            <button class="demo-tab is-selected" id="demo-tab-general" role="tab" aria-selected="true" aria-controls="demo-panel-general">General</button>
+            <button class="demo-tab" id="demo-tab-details" role="tab" aria-selected="false" aria-controls="demo-panel-details">Detalles</button>
+          </div>
+          <div class="demo-tab-panel" id="demo-panel-general" role="tabpanel" aria-labelledby="demo-tab-general"><strong>Información general</strong><p>Una pestaña puede mostrar cualquier panel Swing; aquí cambia el contenido al elegir otra.</p></div>
+          <div class="demo-tab-panel" id="demo-panel-details" role="tabpanel" aria-labelledby="demo-tab-details" hidden><strong>Detalles del pedido</strong><p>Usa pestañas para separar secciones relacionadas dentro de una misma ventana.</p></div>
+        </article>
+        <article class="visual-card visual-catalog-card">
+          <div class="visual-card-head"><div><span class="visual-kicker">CUADRÍCULA</span><h3>Catálogo de productos</h3></div><a href="#css-grid">CssGridLayout ↗</a></div>
+          <p>Filtra por nombre o categoría. Los botones actualizan el contador de la cesta.</p>
+          <div class="demo-catalog-toolbar"><span>Productos de ejemplo</span><span class="demo-cart" aria-live="polite">Cesta <b id="demo-cart-count">0</b></span></div>
+          <div class="demo-product-grid" id="demo-product-grid">
+            <article class="demo-product" data-category="bebidas" data-name="café americano"><div class="demo-product-art art-coffee" aria-hidden="true"><span>CA</span></div><h4>Café Americano</h4><p>$2.50</p><button type="button" class="demo-add">Agregar</button></article>
+            <article class="demo-product" data-category="comidas" data-name="sándwich club"><div class="demo-product-art art-sandwich" aria-hidden="true"><span>SC</span></div><h4>Sándwich Club</h4><p>$5.00</p><button type="button" class="demo-add">Agregar</button></article>
+            <article class="demo-product" data-category="bebidas" data-name="jugo natural"><div class="demo-product-art art-juice" aria-hidden="true"><span>JN</span></div><h4>Jugo Natural</h4><p>$2.80</p><button type="button" class="demo-add">Agregar</button></article>
+            <article class="demo-product" data-category="comidas" data-name="papas fritas"><div class="demo-product-art art-fries" aria-hidden="true"><span>PF</span></div><h4>Papas Fritas</h4><p>$3.00</p><button type="button" class="demo-add">Agregar</button></article>
+            <article class="demo-product" data-category="postres" data-name="cheesecake"><div class="demo-product-art art-cake" aria-hidden="true"><span>CH</span></div><h4>Cheesecake</h4><p>$3.50</p><button type="button" class="demo-add">Agregar</button></article>
+            <article class="demo-product" data-category="postres" data-name="brownie"><div class="demo-product-art art-brownie" aria-hidden="true"><span>BR</span></div><h4>Brownie</h4><p>$2.75</p><button type="button" class="demo-add">Agregar</button></article>
+          </div>
+          <p class="demo-empty" id="demo-empty" hidden>No hay productos con esos filtros.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="docs-section" id="controles">
+      <div class="docs-section-heading"><div class="eyebrow">CONTROLES SWING ESTILIZADOS</div><h2>Componentes</h2><p>Cada firma de constructor indica las variantes expuestas por la biblioteca. Los argumentos de tipo modelo conservan la API estándar de Swing.</p></div>
+
+      <div class="docs-component-grid">
+        <article class="docs-component" id="css-button"><h3>CssButton</h3><p>Botón redondeado con padding, colores y estados hover, pressed y disabled.</p><pre><code>CssButton pay = new CssButton("Pagar", controlStyle);
+pay.addActionListener(event -&gt; processPayment());</code></pre><p class="docs-example-note">Úsalo para acciones como guardar, confirmar o pagar. El listener es el mismo mecanismo de Swing; SwingCSS solo se encarga de la presentación.</p><p class="docs-api">Constructores: <code>CssButton(String)</code>; <code>CssButton(String, ComponentStyle)</code>. También: <code>setStyle</code>, <code>getStyle</code>, <code>setPadding</code>, <code>setBorderRadius</code>.</p></article>
+        <article class="docs-component" id="css-toggle"><h3>CssToggleButton</h3><p>Botón con estado seleccionado y colores configurables para ese estado.</p><pre><code>CssToggleButton toggle = new CssToggleButton("Modo activo", controlStyle);
+toggle.setSelectedColors(green, Color.WHITE);
+boolean active = toggle.isSelected();</code></pre><p class="docs-example-note">Sirve para activar una opción que permanece encendida, por ejemplo un filtro o modo de vista. Lee el estado con <code>isSelected()</code> y reacciona con un <code>ActionListener</code>.</p><p class="docs-api">Constructores: <code>CssToggleButton(String)</code>; <code>CssToggleButton(String, ComponentStyle)</code>. También: <code>setStyle</code>, <code>getStyle</code>, <code>setPadding</code>, <code>setBorderRadius</code>, <code>setSelectedColors</code>.</p></article>
+        <article class="docs-component" id="css-label"><h3>CssLabel</h3><p>Etiqueta con padding, colores, fondo y borde redondeado.</p><pre><code>CssLabel total = new CssLabel("Total: $24.50", controlStyle);
+total.setHorizontalAlignment(SwingConstants.RIGHT);</code></pre><p class="docs-example-note">Úsala para importes, títulos y mensajes que muestra la interfaz. Cuando el valor cambie, actualiza el texto con <code>setText</code>, igual que en <code>JLabel</code>.</p><p class="docs-api">Constructores: <code>CssLabel()</code>; <code>CssLabel(String)</code>; <code>CssLabel(String, ComponentStyle)</code>. También: <code>setStyle</code>, <code>getStyle</code>, <code>setPadding</code>, <code>setBorderRadius</code>.</p></article>
+        <article class="docs-component" id="css-checkbox"><h3>CssCheckBox</h3><p>Casilla con indicador y colores de SwingCSS; el estado se consulta con los métodos heredados de <code>JCheckBox</code>.</p><pre><code>CssCheckBox notifications = new CssCheckBox("Recibir avisos", controlStyle);
+notifications.addItemListener(event -&gt; {
+    boolean enabled = notifications.isSelected();
+});</code></pre><p class="docs-example-note">Úsala para una preferencia independiente, que puede activarse o desactivarse sin afectar a otras. Consulta el valor con <code>isSelected()</code>.</p><p class="docs-api">Constructores: <code>CssCheckBox(String)</code>; <code>CssCheckBox(String, ComponentStyle)</code>. También: <code>setStyle</code>, <code>getStyle</code>, <code>setPadding</code>.</p></article>
+        <article class="docs-component" id="css-radio"><h3>CssRadioButton</h3><p>Opción de selección individual. Agrúpala con <code>ButtonGroup</code> de Swing.</p><pre><code>CssRadioButton daily = new CssRadioButton("Diario");
+CssRadioButton weekly = new CssRadioButton("Semanal");
+ButtonGroup frequency = new ButtonGroup();
+frequency.add(daily);
+frequency.add(weekly);</code></pre><p class="docs-example-note">Agrupa las alternativas mutuamente excluyentes en un <code>ButtonGroup</code>. Swing conserva la selección única y puedes comprobarla con <code>isSelected()</code>.</p><p class="docs-api">Constructores: <code>CssRadioButton(String)</code>; <code>CssRadioButton(String, ComponentStyle)</code>. También: <code>setStyle</code>, <code>getStyle</code>, <code>setPadding</code>.</p></article>
+        <article class="docs-component" id="css-text-field"><h3>CssTextField</h3><p>Campo de texto de una línea. El placeholder desaparece al introducir texto.</p><pre><code>CssTextField search = new CssTextField("", 24, controlStyle);
+search.setPlaceholder("Buscar producto");
+String query = search.getText();</code></pre><p class="docs-example-note">Para un formulario, lee el contenido con <code>getText()</code> al pulsar Enter o desde el botón de búsqueda. El placeholder solo orienta: no se incluye en el texto del campo.</p><p class="docs-api">Constructores: <code>CssTextField()</code>; <code>CssTextField(String)</code>; <code>CssTextField(int columns)</code>; <code>CssTextField(String, int columns)</code>; <code>CssTextField(String, ComponentStyle)</code>; <code>CssTextField(String, int columns, ComponentStyle)</code>. Métodos: <code>setPlaceholder</code>, <code>getPlaceholder</code>, <code>setStyle</code>, <code>setPadding</code>, <code>setBorderRadius</code>.</p></article>
+        <article class="docs-component" id="css-password"><h3>CssPasswordField</h3><p>Campo de contraseña con placeholder y estilo redondeado.</p><pre><code>CssPasswordField password = new CssPasswordField("", 24, controlStyle);
+password.setPlaceholder("Contraseña");
+char[] secret = password.getPassword();</code></pre><p class="docs-example-note">Úsalo para credenciales. La API heredada <code>getPassword()</code> devuelve un arreglo de caracteres; límpialo cuando ya no lo necesites.</p><p class="docs-api">Constructores: <code>CssPasswordField()</code>; <code>CssPasswordField(int columns)</code>; <code>CssPasswordField(String)</code>; <code>CssPasswordField(String, int columns)</code>; <code>CssPasswordField(String, ComponentStyle)</code>; <code>CssPasswordField(String, int columns, ComponentStyle)</code>. Métodos: <code>setPlaceholder</code>, <code>getPlaceholder</code>, <code>setStyle</code>, <code>setPadding</code>, <code>setBorderRadius</code>.</p></article>
+        <article class="docs-component" id="css-text-area"><h3>CssTextArea</h3><p>Área de texto multilínea con placeholder, padding y esquinas redondeadas.</p><pre><code>CssTextArea note = new CssTextArea("", 4, 32, controlStyle);
+note.setPlaceholder("Escribe una nota...");
+String comment = note.getText();</code></pre><p class="docs-example-note">Úsala para notas y descripciones. Cuando el contenido pueda exceder el alto visible, colócala dentro de un <code>CssScrollPane</code>.</p><p class="docs-api">Constructores: <code>CssTextArea()</code>; <code>CssTextArea(String)</code>; <code>CssTextArea(int rows, int columns)</code>; <code>CssTextArea(String, int rows, int columns)</code>; <code>CssTextArea(String, ComponentStyle)</code>; <code>CssTextArea(String, int rows, int columns, ComponentStyle)</code>. Métodos: <code>setPlaceholder</code>, <code>getPlaceholder</code>, <code>setStyle</code>, <code>setPadding</code>, <code>setBorderRadius</code>.</p></article>
+        <article class="docs-component" id="css-combo"><h3>CssComboBox&lt;E&gt;</h3><p>Selector genérico para arreglos o un <code>ComboBoxModel</code>.</p><pre><code>String[] categories = {"Bebidas", "Comidas", "Postres"};
+CssComboBox&lt;String&gt; category = new CssComboBox&lt;&gt;(categories, controlStyle);
+Object selected = category.getSelectedItem();
+category.addActionListener(event -&gt; refreshProducts());</code></pre><p class="docs-example-note">Úsalo para elegir una opción, como una categoría o un cliente. Si el catálogo cambia dinámicamente, entrega un <code>ComboBoxModel</code>; los eventos de selección siguen siendo los de <code>JComboBox</code>.</p><p class="docs-api">Constructores: <code>CssComboBox()</code>; <code>CssComboBox(E[])</code>; <code>CssComboBox(ComboBoxModel&lt;E&gt;)</code>; <code>CssComboBox(ComponentStyle)</code>; las variantes de arreglo y modelo también reciben <code>ComponentStyle</code>. Métodos: <code>setStyle</code>, <code>getStyle</code>, <code>setPadding</code>, <code>setBorderRadius</code>.</p></article>
+        <article class="docs-component" id="css-spinner"><h3>CssSpinner</h3><p>Control numérico o basado en cualquier <code>SpinnerModel</code>.</p><pre><code>SpinnerNumberModel quantityModel =
+    new SpinnerNumberModel(1, 1, 99, 1);
+CssSpinner quantity = new CssSpinner(quantityModel, controlStyle);
+int amount = (Integer) quantity.getValue();</code></pre><p class="docs-example-note">Úsalo cuando el usuario necesite incrementar o reducir una cantidad acotada. Define el valor inicial, mínimo, máximo e incremento en el modelo estándar de Swing.</p><p class="docs-api">Constructores: <code>CssSpinner()</code>; <code>CssSpinner(SpinnerModel)</code>; <code>CssSpinner(ComponentStyle)</code>; <code>CssSpinner(SpinnerModel, ComponentStyle)</code>. Métodos: <code>setStyle</code>, <code>getStyle</code>, <code>setPadding</code>, <code>setBorderRadius</code>.</p></article>
+        <article class="docs-component" id="css-slider"><h3>CssSlider</h3><p>Deslizador horizontal o vertical; también permite definir rango y valor.</p><pre><code>CssSlider volume = new CssSlider(0, 100, 68);
+volume.setSliderColors(Color.LIGHT_GRAY, green, Color.WHITE);
+volume.addChangeListener(event -&gt; updateVolume(volume.getValue()));</code></pre><p class="docs-example-note">Úsalo para un valor continuo, como volumen o nivel de zoom. El <code>ChangeListener</code> recibe cambios mientras el usuario mueve el control.</p><p class="docs-api">Constructores: <code>CssSlider()</code>; <code>CssSlider(int orientation)</code>; <code>CssSlider(int min, int max, int value)</code>; <code>CssSlider(int orientation, ComponentStyle)</code>. Métodos: <code>setStyle</code>, <code>getStyle</code>, <code>setSliderColors</code>.</p></article>
+        <article class="docs-component" id="css-progress"><h3>CssProgressBar</h3><p>Barra de progreso horizontal o vertical, compatible con progreso determinado e indeterminado de Swing.</p><pre><code>CssProgressBar progress = new CssProgressBar();
+progress.setProgressColors(new Color(230, 234, 237), green);
+progress.setValue(68);       // avance conocido
+progress.setIndeterminate(true);</code></pre><p class="docs-example-note">Muestra el avance de una tarea sin recibir entrada del usuario. Usa <code>setValue</code> cuando conoces el porcentaje y <code>setIndeterminate(true)</code> mientras esperas una operación sin progreso calculable.</p><p class="docs-api">Constructores: <code>CssProgressBar()</code>; <code>CssProgressBar(int orientation)</code>; <code>CssProgressBar(int orientation, ComponentStyle)</code>. Métodos: <code>setStyle</code>, <code>getStyle</code>, <code>setProgressColors</code>.</p></article>
+        <article class="docs-component" id="css-list"><h3>CssList&lt;E&gt;</h3><p>Lista de valores o de un <code>ListModel</code>, con padding en celdas y selección estilizada.</p><pre><code>String[] names = {"Café", "Sándwich", "Jugo"};
+CssList&lt;String&gt; products = new CssList&lt;&gt;(names, controlStyle);
+String selected = products.getSelectedValue();</code></pre><p class="docs-example-note">Úsala para listas de opciones o resultados. Cuando la lista depende de datos que cambian, proporciona un <code>ListModel</code>; para mostrarla con scroll, colócala en un <code>CssScrollPane</code>.</p><p class="docs-api">Constructores: <code>CssList()</code>; <code>CssList(E[])</code>; <code>CssList(ListModel&lt;E&gt;)</code>; <code>CssList(ComponentStyle)</code>; arreglo y modelo también aceptan <code>ComponentStyle</code>. Métodos: <code>setStyle</code>, <code>getStyle</code>, <code>setPadding</code>.</p></article>
+        <article class="docs-component" id="css-table"><h3>CssTable</h3><p>Tabla con encabezados, filas alternas, selección y padding. Acepta datos rápidos o un <code>TableModel</code>.</p><pre><code>Object[][] rows = {{"Café", 70.00}, {"Jugo", 80.00}};
+Object[] columns = {"Producto", "Precio"};
+CssTable products = new CssTable(rows, columns, controlStyle);
+products.setAlternateRowColor(new Color(247, 249, 250));
+JScrollPane scroll = new CssScrollPane(products);</code></pre><p class="docs-example-note">Para pantallas pequeñas o tablas largas, envuélvela en un panel desplazable. Usa un <code>TableModel</code> cuando necesites controlar columnas, tipos de datos o cambios en las filas.</p><p class="docs-api">Constructores: <code>CssTable()</code>; <code>CssTable(Object[][], Object[])</code>; <code>CssTable(TableModel)</code>; <code>CssTable(ComponentStyle)</code>; las variantes de datos y modelo también aceptan <code>ComponentStyle</code>. Métodos: <code>setStyle</code>, <code>getStyle</code>, <code>setPadding</code>, <code>setAlternateRowColor</code>.</p></article>
+        <article class="docs-component" id="css-tabs"><h3>CssTabbedPane</h3><p>Pestañas con posición configurable y estilo compartido.</p><pre><code>CssTabbedPane tabs = new CssTabbedPane(controlStyle);
+tabs.addTab("General", generalPanel);
+tabs.addTab("Avanzado", advancedPanel);</code></pre><p class="docs-example-note">Úsalo para separar grupos de opciones o pantallas relacionadas sin abrir otra ventana. Cada pestaña recibe un componente Swing mediante <code>addTab</code>.</p><p class="docs-api">Constructores: <code>CssTabbedPane()</code>; <code>CssTabbedPane(int tabPlacement)</code>; <code>CssTabbedPane(ComponentStyle)</code>; <code>CssTabbedPane(int tabPlacement, ComponentStyle)</code>. Métodos: <code>setStyle</code>, <code>getStyle</code>.</p></article>
+        <article class="docs-component" id="css-scroll-pane"><h3>CssScrollPane</h3><p>Contenedor desplazable que instala barras <code>CssScrollBar</code> automáticamente.</p><pre><code>CssTextArea notes = new CssTextArea("", 8, 30, controlStyle);
+CssScrollPane scroll = new CssScrollPane(notes);
+scroll.setScrollBarColors(new Color(0, 0, 0, 0),
+    new Color(145, 153, 160), new Color(96, 107, 116));</code></pre><p class="docs-example-note">Envuelve un componente cuyo contenido puede superar el espacio disponible, como un área de texto, lista, tabla o panel de tarjetas. El constructor vacío permite asignar la vista después con los métodos de <code>JScrollPane</code>.</p><p class="docs-api">Constructores: <code>CssScrollPane()</code>; <code>CssScrollPane(Component view)</code>. Método adicional: <code>setScrollBarColors(Color track, Color thumb, Color hoverThumb)</code>.</p></article>
+        <article class="docs-component" id="css-scrollbar"><h3>CssScrollBar</h3><p>Barra independiente con thumb redondeado, hover y flechas ocultas.</p><pre><code>CssScrollBar bar = new CssScrollBar(JScrollBar.VERTICAL);
+bar.setTrackColor(new Color(0, 0, 0, 0));
+bar.setThumbColors(new Color(145, 153, 160),
+                   new Color(96, 107, 116));</code></pre><p class="docs-example-note">Normalmente no hace falta crearla por separado: <code>CssScrollPane</code> instala una barra vertical y otra horizontal por ti. Créala si estás configurando manualmente un contenedor de Swing.</p><p class="docs-api">Constructores: <code>CssScrollBar()</code>; <code>CssScrollBar(int orientation)</code>. Métodos: <code>setTrackColor</code>, <code>setThumbColors</code>.</p></article>
+      </div>
+    </section>
+
+    <section class="docs-section" id="contenedores">
+      <div class="docs-section-heading"><div class="eyebrow">ORGANIZA LA INTERFAZ</div><h2>Contenedores y layouts</h2></div>
+      <div class="docs-component-grid">
+        <article class="docs-component" id="flex-jpanel"><h3>FlexJPanel</h3><p>Panel Swing que organiza sus hijos con propiedades Flexbox. Agrega primero los componentes y llama <code>setConfig(frame)</code> cuando el panel ya tenga tamaño y esté añadido a la ventana.</p><pre><code>FlexConfig config = new FlexConfig.Builder()
+    .setFlexDirection(FlexDirection.ROW)
+    .setJustifyContent(JustifyContent.CENTER)
+    .setAlignItems(AlignItems.CENTER)
+    .setWrap(FlexWrap.WRAP)
+    .build();
+
+JFrame frame = new JFrame("Demo SwingCSS");
+FlexJPanel panel = new FlexJPanel(config, frame,
+    new PaddingConfig(16, 20));
+panel.add(new CssButton("Guardar"), new MarginConfig(6));
+frame.add(panel);
+frame.setSize(900, 600);
+frame.setVisible(true);
+panel.setConfig(frame);</code></pre><p class="docs-api">Constructores: <code>FlexJPanel(FlexConfig, JFrame)</code>; <code>FlexJPanel(FlexConfig, JFrame, PaddingConfig)</code>; <code>FlexJPanel(int radius, Color borderColor, int borderWidth, FlexConfig, JFrame)</code>; la misma firma seguida de <code>PaddingConfig</code>.</p></article>
+        <article class="docs-component" id="css-grid"><h3>CssGridLayout</h3><p>Cuadrícula de celdas iguales, llena de izquierda a derecha y luego de arriba abajo. El primer número es la cantidad fija de columnas. Añade un componente por celda; el layout calcula filas y tamaños al redimensionar el panel.</p><pre><code>JPanel cards = new JPanel(new CssGridLayout(2, 12, 12));
+cards.add(new CssButton("Café", controlStyle));
+cards.add(new CssButton("Té", controlStyle));
+cards.add(new CssButton("Jugo", controlStyle));</code></pre><p class="docs-api">Constructores: <code>CssGridLayout(int columns)</code>; <code>CssGridLayout(int columns, int horizontalGap, int verticalGap)</code>. Requiere al menos una columna; separaciones no negativas.</p></article>
+        <article class="docs-component" id="border-panel"><h3>BordererJPanel</h3><p>Panel con borde redondeado. La variante simple configura radio 10 y borde fino. Úsalo como superficie de una tarjeta y agrega dentro los componentes Swing habituales.</p><pre><code>BordererJPanel card = new BordererJPanel(12, 2);
+card.add(new CssLabel("Resumen", controlStyle));</code></pre><p class="docs-api">El constructor con parámetros recibe <code>borderRadius</code> y <code>borderWidth</code>.</p></article>
+        <article class="docs-component" id="scroll-flex-panel"><h3>ScrollFlexJJPanel</h3><p>Contenedor Flexbox con método de conveniencia para obtener un <code>JScrollPane</code>. Es la API anterior; para interfaces nuevas se recomienda combinar <code>FlexJPanel</code> con <code>CssScrollPane</code>.</p><pre><code>new ScrollFlexJJPanel();
+new ScrollFlexJJPanel(radius, borderColor, borderWidth);
+panel.setConfig(flexConfig, frame);
+JScrollPane scroll = panel.getScrollPane();</code></pre><p class="docs-api">El paquete es <code>org.swingcss.flexbox</code>.</p></article>
+        <article class="docs-component" id="box-container"><h3>BoxContainer</h3><p>Adaptador avanzado de Flexbox para organizar un contenedor Swing existente. Para la mayoría de las pantallas, usa <code>FlexJPanel</code>.</p><pre><code>new BoxContainer(jComponent, flexConfig, frame);</code></pre><p class="docs-api">Constructor: <code>BoxContainer(JComponent, FlexConfig, JFrame)</code>. Disponible en <code>org.swingcss.flexbox</code>.</p></article>
+      </div>
+      <div class="docs-callout"><strong>Flexbox y Grid sirven para disposiciones distintas.</strong> Usa <code>FlexJPanel</code> cuando importen dirección, distribución y wrap. Usa <code>CssGridLayout</code> para repartir los hijos en celdas iguales con un número fijo de columnas.</div>
+    </section>
+
+    <section class="docs-section" id="configuracion">
+      <div class="docs-section-heading"><div class="eyebrow">VALORES DE CONFIGURACIÓN</div><h2>Padding, margin, borde y Flexbox</h2></div>
+      <div class="docs-reference-table">
+        <article><h3>PaddingConfig</h3><p>Espacio interior de un contenedor Flexbox o de un control.</p><code>new PaddingConfig(vertical, horizontal)</code><code>new PaddingConfig(top, left, right, bottom)</code></article>
+        <article><h3>MarginConfig</h3><p>Separación exterior aplicada al hijo al usar <code>FlexJPanel.add(component, margin)</code>.</p><code>new MarginConfig(all)</code><code>new MarginConfig(top, right, bottom, left)</code></article>
+        <article><h3>BorderConfig</h3><p>Radio, color y grosor de borde usados en <code>ComponentStyle</code>.</p><code>new BorderConfig(radius, color, width)</code></article>
+        <article><h3>FlexConfig</h3><p>Se crea con <code>new FlexConfig.Builder()</code>. Cada setter es opcional; termina con <code>build()</code>.</p><code>setAlignContent(AlignContent)</code><code>setFlexDirection(FlexDirection)</code><code>setJustifyContent(JustifyContent)</code><code>setAlignItems(AlignItems)</code><code>setFlow(FlexFlow)</code><code>setWrap(FlexWrap)</code></article>
+      </div>
+      <div class="docs-enum-grid">
+        <div><strong>FlexDirection</strong><code>ROW · COLUMN · ROW_REVERSE · COLUMN_REVERSE</code></div>
+        <div><strong>FlexWrap</strong><code>NOWRAP · WRAP · WRAP_REVERSE</code></div>
+        <div><strong>FlexFlow</strong><code>ROW_NOWRAP · ROW_WRAP · ROW_WRAP_REVERSE<br>ROW_REVERSE_NOWRAP · ROW_REVERSE_WRAP · ROW_REVERSE_WRAP_REVERSE<br>COLUMN_NOWRAP · COLUMN_WRAP · COLUMN_WRAP_REVERSE<br>COLUMN_REVERSE_NOWRAP · COLUMN_REVERSE_WRAP · COLUMN_REVERSE_WRAP_REVERSE</code></div>
+        <div><strong>JustifyContent</strong><code>FLEX_START · CENTER · FLEX_END · SPACE_BETWEEN · SPACE_AROUND · SPACE_EVENLY</code></div>
+        <div><strong>AlignItems</strong><code>FLEX_START · FLEX_END · CENTER · STRETCH · BASELINE</code></div>
+        <div><strong>AlignContent</strong><code>START · CENTER · END · STRETCH · BETWEEN · AROUND</code></div>
+      </div>
+      <p class="docs-note">El orden de los argumentos de los constructores de padding y margin está escrito junto a cada firma. En <code>ComponentStyle.Builder.padding(top, right, bottom, left)</code> se usa el orden CSS; <code>PaddingConfig</code> de cuatro argumentos conserva su propio orden documentado arriba.</p>
+    </section>
+
+    <section class="docs-section" id="interacciones">
+      <div class="docs-section-heading"><div class="eyebrow">ACCIONES SENCILLAS</div><h2>HoverEffect</h2></div>
+      <p>Registra una acción para cuando el cursor entra o sale de cualquier <code>JComponent</code>. El método devuelve el listener para que puedas quitarlo después.</p>
+      <pre><code>JPanel card = new JPanel();
+card.setBackground(Color.WHITE);
+MouseAdapter hover = HoverEffect.onHover(
+    card,
+    () -&gt; card.setBackground(new Color(240, 248, 245)),
+    () -&gt; card.setBackground(Color.WHITE)
+);
+
+// Cuando quieras desregistrar esta interacción:
+card.removeMouseListener(hover);</code></pre>
+      <p class="docs-example-note">En una tarjeta de producto puedes cambiar el fondo o mostrar una acción secundaria cuando el cursor entra, y restaurarlo cuando sale. El callback corre en el hilo de eventos de Swing.</p>
+      <p class="docs-api">Firma: <code>HoverEffect.onHover(JComponent component, Runnable onEnter, Runnable onExit)</code>.</p>
+    </section>
+
+    <section class="docs-section" id="componentes-con-borde">
+      <div class="docs-section-heading"><div class="eyebrow">CONTROLES CON BORDE</div><h2>Componentes de borde</h2></div>
+      <p>Estas clases de conveniencia complementan a los controles <code>Css*</code>; puedes elegirlas cuando quieras configurar el borde directamente en el constructor.</p>
+      <div class="docs-component-grid">
+        <article class="docs-component" id="border-button"><h3>BordererButton</h3><p>Atajo anterior para construir botones con borde y hover directamente con argumentos.</p><pre><code>Color green = new Color(0, 165, 104);
+BordererButton legacyPay = new BordererButton("Pagar", 18,
+    green, 1, green, new Color(0, 143, 90), Color.WHITE, Color.WHITE);
+legacyPay.addActionListener(event -&gt; processPayment());</code></pre><p class="docs-example-note">Es útil al mantener código existente. Para proyectos nuevos prefiere <code>CssButton</code> con <code>ComponentStyle</code>, que permite compartir reglas de estilo.</p><p class="docs-api">Constructores: <code>BordererButton(String)</code>; <code>BordererButton(String, int, Color, int)</code>; <code>BordererButton(String, int, Color, int, Color, Color, Color, Color)</code>. También: <code>setHover</code>, <code>setCustomBorder</code>, <code>setBorderColor</code>, <code>setBorderWidth</code>. Esta clase está marcada como obsoleta.</p></article>
+        <article class="docs-component" id="border-label"><h3>BordererLabel</h3><p>Variante anterior de <code>JLabel</code> con borde redondeado, útil al adaptar interfaces existentes.</p><pre><code>BordererLabel sectionTitle = new BordererLabel(
+    "Resumen", new Font("SansSerif", Font.BOLD, 16), 12,
+    new Color(205, 210, 215), 1);</code></pre><p class="docs-example-note">Para una etiqueta nueva con padding y color de fondo, usa <code>CssLabel</code> y configúrala mediante <code>ComponentStyle</code>.</p><p class="docs-api">Constructores: <code>BordererLabel(String)</code>; <code>BordererLabel(String, Font)</code>; <code>BordererLabel(String, Font, int radius, Color borderColor, int borderWidth)</code>.</p></article>
+        <article class="docs-component" id="border-image"><h3>BorderImage</h3><p>Etiqueta para una imagen con borde redondeado.</p><pre><code>ImageIcon logo = new ImageIcon("assets/logo.png");
+BorderImage image = new BorderImage(logo, 16,
+    new Color(205, 210, 215), 1);</code></pre><p class="docs-example-note">Úsala para mostrar un logo o imagen de producto con esquinas redondeadas. Cambia la imagen después con el método heredado <code>setIcon</code>.</p><p class="docs-api">Constructores: <code>BorderImage(Icon)</code>; <code>BorderImage(Icon, int radius, Color borderColor, int borderWidth)</code>. También: <code>setBorderRadius</code>, <code>setBorderColor</code>, <code>setBorderWidth</code>.</p></article>
+      </div>
+    </section>
+
+    <section class="docs-end">
+      <div><div class="eyebrow">¿QUIERES VERLO EN EJECUCIÓN?</div><h2>Prueba la demo de componentes</h2><p>La demo del repositorio muestra los controles, layouts, scrollbars y hover de SwingCSS.</p></div>
+      <a class="button button-primary" href="index.html#instalacion">Ver cómo ejecutar la demo <span aria-hidden="true">↗</span></a>
+    </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer docs-footer"><a class="brand" href="index.html"><span class="brand-mark">S</span><span>Swing<span class="accent">CSS</span></span></a><span>Estilos y layouts para Java Swing.</span><a href="https://github.com/CarlosLobato79/SwingCssLib" target="_blank" rel="noreferrer">Código fuente</a><span>© 2026 Carlos Lobato</span></footer>
+  <script>
+    (() => {
+      const toggle = document.querySelector("[data-demo-toggle]");
+      const toggleLabel = document.querySelector("[data-toggle-label]");
+      toggle.addEventListener("click", () => {
+        const active = toggle.getAttribute("aria-pressed") !== "true";
+        toggle.setAttribute("aria-pressed", String(active));
+        toggle.classList.toggle("is-active", active);
+        toggleLabel.textContent = active ? "Modo activo" : "Modo pausado";
+      });
+
+      const range = document.querySelector("#demo-range");
+      const rangeValue = document.querySelector("#demo-range-value");
+      const updateRange = () => {
+        rangeValue.value = range.value;
+        rangeValue.textContent = range.value;
+        range.style.setProperty("--range-fill", `${range.value}%`);
+      };
+      range.addEventListener("input", updateRange);
+      updateRange();
+
+      const progress = document.querySelector(".demo-progress");
+      const progressFill = document.querySelector("#demo-progress-fill");
+      const progressValue = document.querySelector("#demo-progress-value");
+      const progressSteps = [68, 100, 42];
+      let progressIndex = 0;
+      document.querySelector("#demo-progress-next").addEventListener("click", () => {
+        const value = progressSteps[progressIndex++ % progressSteps.length];
+        progressFill.style.width = `${value}%`;
+        progress.setAttribute("aria-valuenow", String(value));
+        progressValue.textContent = `${value} % completado`;
+      });
+
+      const tabs = [...document.querySelectorAll(".demo-tab")];
+      tabs.forEach((tab) => tab.addEventListener("click", () => {
+        tabs.forEach((item) => {
+          const selected = item === tab;
+          item.classList.toggle("is-selected", selected);
+          item.setAttribute("aria-selected", String(selected));
+          document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+        });
+      }));
+
+      const search = document.querySelector("#demo-search");
+      const category = document.querySelector("#demo-category");
+      const products = [...document.querySelectorAll(".demo-product")];
+      const empty = document.querySelector("#demo-empty");
+      const feedback = document.querySelector("#demo-input-feedback");
+      const normalizeText = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const filterProducts = () => {
+        const query = normalizeText(search.value.trim().toLocaleLowerCase("es"));
+        const categoryValue = category.value;
+        let visibleCount = 0;
+        products.forEach((product) => {
+          const matchesText = normalizeText(product.dataset.name).includes(query);
+          const matchesCategory = categoryValue === "all" || product.dataset.category === categoryValue;
+          const visible = matchesText && matchesCategory;
+          product.hidden = !visible;
+          if (visible) visibleCount++;
+        });
+        empty.hidden = visibleCount !== 0;
+        feedback.textContent = query || categoryValue !== "all"
+          ? `${visibleCount} producto${visibleCount === 1 ? "" : "s"} coincide${visibleCount === 1 ? "" : "n"} con el filtro.`
+          : "El placeholder desaparece al escribir, como pista del campo vacío.";
+      };
+      search.addEventListener("input", filterProducts);
+      category.addEventListener("change", filterProducts);
+
+      let cartCount = 0;
+      const cart = document.querySelector("#demo-cart-count");
+      document.querySelectorAll(".demo-add").forEach((button) => button.addEventListener("click", () => {
+        cartCount++;
+        cart.textContent = String(cartCount);
+        button.textContent = "Agregado ✓";
+        button.classList.add("is-added");
+        window.setTimeout(() => {
+          button.textContent = "Agregar otro";
+          button.classList.remove("is-added");
+        }, 900);
+      }));
+    })();
+  </script>
+</body>
+</html>
